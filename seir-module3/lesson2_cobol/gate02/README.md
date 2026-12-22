@@ -6,8 +6,11 @@ Tests, image push, CloudFormation stack, verify script, ALB load balancing with 
 
 **Status:** done
 
+`code/` is the instructor's lab code (SEIR-Foundations commit `0d8ada2`) with my fixes applied, where a gate needed any. The full list of changes: [`lab-bug-fixes`](../../project04/lab-bug-fixes).
+
 ## In this folder
 
+- `code/` (13 files)
 - `evidence/` (7 files)
 
 Screenshots in `evidence/` have the email address blurred.

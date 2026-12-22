@@ -4,8 +4,11 @@ Instructor lab: [project04/project04_gate_d4](https://github.com/BalericaAI/SEIR
 
 **Status:** done
 
+`code/` is the instructor's lab code (SEIR-Foundations commit `0d8ada2`) with my fixes applied, where a gate needed any. The full list of changes: [`lab-bug-fixes`](../lab-bug-fixes).
+
 ## In this folder
 
+- `code/` (37 files)
 - `evidence/` (11 files)
 - `infra/` (1 files)
 - `p04-d4-anchor.sh`
