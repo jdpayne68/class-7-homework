@@ -1,0 +1,294 @@
+diff --git a/module3/project04/project04_gate_d2/collectors/cli.py b/module3/project04/project04_gate_d2/collectors/cli.py
+index ded039b..67582f9 100644
+--- a/module3/project04/project04_gate_d2/collectors/cli.py
++++ b/module3/project04/project04_gate_d2/collectors/cli.py
+@@ -12,8 +12,9 @@ def read_config(path:Path)->dict:
+     if len(config['log_groups'])>6:raise ValueError('max six configured log groups')
+     for g in config['log_groups']:
+         if set(g)-{'source','log_group','stream_prefix'}:raise ValueError('invalid log-group config')
+-        if not g.get('log_group','').startswith('/aws/ecs/'):
+-            raise ValueError('classroom log groups must be /aws/ecs/...')
++        # Student fix (Q4): CloudFormation-named B3/C4 groups (seir-m3-project04-*) were unreachable.
++        if not g.get('log_group','').startswith(('/aws/ecs/','seir-m3-project04-')):
++            raise ValueError('classroom log groups must be /aws/ecs/... or seir-m3-project04-...')
+     return config
+ 
+ def main(argv=None):
+@@ -41,7 +42,8 @@ def main(argv=None):
+             groups=[SourceLogGroup(source=g['source'],log_group=g['log_group'],stream_prefix=g.get('stream_prefix','')) for g in cfg['log_groups']]
+             entries=fetch_events(groups=groups,start_ms=args.start_ms,end_ms=args.end_ms)
+             transport='cloudwatch_iam'
+-        result=ingest_lines(entries,registry,transport=transport)
++        result=ingest_lines(entries,registry,transport=transport,
++                            window_ms=(args.start_ms,args.end_ms) if args.cloudwatch else None)
+         output=safe_output(result)
+         args.output.parent.mkdir(parents=True,exist_ok=True)
+         args.output.write_text(json.dumps(output,indent=2,sort_keys=True)+'\n',encoding='utf-8')
+diff --git a/module3/project04/project04_gate_d2/collectors/ingest.py b/module3/project04/project04_gate_d2/collectors/ingest.py
+index 3367eeb..fa8d877 100644
+--- a/module3/project04/project04_gate_d2/collectors/ingest.py
++++ b/module3/project04/project04_gate_d2/collectors/ingest.py
+@@ -4,7 +4,7 @@ Uninstrumented logs are stored in a quarantine manifest, NEVER as verified D1 ev
+ """
+ from __future__ import annotations
+ from dataclasses import dataclass
+-from datetime import datetime,timezone
++from datetime import datetime,timezone,timedelta
+ import hashlib,json
+ from pydantic import ValidationError
+ from evidence.contracts import RawEvent,Source
+@@ -17,7 +17,8 @@ class IntakeResult:
+     receipts: tuple[ProvenanceReceipt,...]
+     quarantine: tuple[dict,...]
+ 
+-def ingest_lines(lines:list[tuple[str,str,str]], registry:TrustRegistry, *, transport:str='local_file') -> IntakeResult:
++def ingest_lines(lines:list[tuple[str,str,str]], registry:TrustRegistry, *, transport:str='local_file',
++                 window_ms:tuple[int,int]|None=None) -> IntakeResult:
+     # Entries: (trusted configured source, locator, log message). Do not trust message source.
+     groups:dict[tuple[str,str],list[RawEvent]]={}
+     receipts=[]; quarantine=[]; seen=set()
+@@ -28,6 +29,12 @@ def ingest_lines(lines:list[tuple[str,str,str]], registry:TrustRegistry, *, tran
+             env=SignedEnvelope.model_validate_json(line)
+             if env.source!=expected: raise ValueError('configured-source mismatch')
+             event,receipt=registry.verify(env,transport=transport,locator=locator)
++            # Student fix (Q1): an old signed event re-written into today's log window is a replay.
++            if window_ms is not None:
++                skew=timedelta(minutes=5)
++                lo=datetime.fromtimestamp(window_ms[0]/1000,timezone.utc)-skew
++                hi=datetime.fromtimestamp(window_ms[1]/1000,timezone.utc)+skew
++                if not lo<=event.observed_at<=hi: raise ValueError('observed_at outside collection window')
+             if event.event_id in seen: raise ValueError('duplicate event ID across collection')
+             seen.add(event.event_id)
+             groups.setdefault((str(event.incident_id),str(event.correlation_id)),[]).append(event)
+diff --git a/module3/project04/project04_gate_d2/evidence/contracts.py b/module3/project04/project04_gate_d2/evidence/contracts.py
+index 1e1a28f..3c3a33c 100644
+--- a/module3/project04/project04_gate_d2/evidence/contracts.py
++++ b/module3/project04/project04_gate_d2/evidence/contracts.py
+@@ -3,8 +3,11 @@ from datetime import datetime
+ from enum import Enum
+ from typing import Literal
+ from uuid import UUID
++import re
+ from pydantic import BaseModel, ConfigDict, Field, model_validator
+ 
++JWT_SHAPE = re.compile(r'eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+')
++
+ class Strict(BaseModel):
+     model_config = ConfigDict(extra='forbid', strict=True, validate_assignment=True)
+ 
+@@ -32,6 +35,10 @@ class RawEvent(Strict):
+     def timezone_required(self):
+         if self.observed_at.tzinfo is None or self.observed_at.utcoffset() is None:
+             raise ValueError('observed_at needs timezone')
++        # Student fix (P8): ref fields allow '.', '-', '_', so a raw JWT would fit; refuse JWT-shaped refs.
++        for name in ('actor_ref', 'resource_ref', 'evidence_ref'):
++            if JWT_SHAPE.search(getattr(self, name)):
++                raise ValueError(f'{name} looks like a raw JWT')
+         return self
+ 
+ class EvidenceRecord(Strict):
+diff --git a/module3/project04/project04_gate_d2/evidence/pipeline.py b/module3/project04/project04_gate_d2/evidence/pipeline.py
+index 9372467..9789f07 100644
+--- a/module3/project04/project04_gate_d2/evidence/pipeline.py
++++ b/module3/project04/project04_gate_d2/evidence/pipeline.py
+@@ -8,7 +8,7 @@ from .contracts import RawEvent, Manifest, EvidenceRecord
+ 
+ ZERO = '0' * 64
+ # Do not store raw bearer tokens, credentials, account balance or private keys.
+-SENSITIVE = re.compile(r'(?i)(bearer\s+[A-Za-z0-9._~+/-]+|(?:password|secret|api[_-]?key|access[_-]?token|balance[_-]?cents)\s*[:=]\s*[^\s,;]+|-----BEGIN\s+(?:RSA\s+)?PRIVATE\s+KEY-----)')
++SENSITIVE = re.compile(r'(?i)(bearer[\s:]+[A-Za-z0-9._~+/-]+|eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*|(?:password|secret|api[_-]?key|access[_-]?token|balance[_-]?cents)\s*[:=]\s*[^\s,;]+|-----BEGIN\s+(?:RSA\s+)?PRIVATE\s+KEY-----)')
+ 
+ def redact(s: str) -> str:
+     return SENSITIVE.sub('[REDACTED]', s)
+@@ -19,6 +19,9 @@ def canonical(data: dict) -> bytes:
+ def decode_line(line: str) -> RawEvent:
+     # JSON validation parses UUID and ISO timestamps before strict field checks.
+     obj = RawEvent.model_validate_json(line)
++    # Student fix (P2): D1 has no authenticated adapter, so an input line may not claim verification.
++    if obj.source_verified:
++        raise ValueError('source_verified=true cannot be asserted by input; only an authenticated D2 adapter may set it')
+     safe = obj.model_copy(update={'summary': redact(obj.summary)})
+     return RawEvent.model_validate(safe.model_dump())
+ 
+@@ -57,6 +60,17 @@ def verify(manifest: Manifest) -> bool:
+             return False
+         if all(r.event.source_verified for r in manifest.records) != manifest.all_sources_verified:
+             return False
++        # Student fixes (P4/P5/P6): the verifier enforces the same contract the builder does.
++        events = [r.event for r in manifest.records]
++        # D2 note: source_verified=true is legitimate here (set by the collector after Ed25519
++        # verification), so D1's 'reject any true' rule is not carried over. Receipts carry the proof.
++        if len({e.event_id for e in events}) != len(events):
++            return False
++        keys = [(e.observed_at.astimezone(timezone.utc), str(e.event_id)) for e in events]
++        if keys != sorted(keys):
++            return False
++        if any(redact(e.summary) != e.summary for e in events):
++            return False
+         prev = ZERO
+         for seq, r in enumerate(manifest.records, 1):
+             if r.sequence != seq or r.previous_sha256 != prev or hash_step(prev, seq, r.event) != r.record_sha256:
+diff --git a/module3/project04/project04_gate_d2/evidence/provenance.py b/module3/project04/project04_gate_d2/evidence/provenance.py
+index 9a274c4..df12f9c 100644
+--- a/module3/project04/project04_gate_d2/evidence/provenance.py
++++ b/module3/project04/project04_gate_d2/evidence/provenance.py
+@@ -8,7 +8,7 @@ from __future__ import annotations
+ import base64
+ import hashlib
+ import json
+-from datetime import datetime, timezone
++from datetime import datetime, timedelta, timezone
+ from typing import Literal
+ from uuid import UUID
+ from cryptography.exceptions import InvalidSignature
+@@ -17,6 +17,8 @@ from pydantic import BaseModel, ConfigDict, Field, AwareDatetime
+ from .contracts import RawEvent, Source
+ from .pipeline import canonical, redact
+ 
++MAX_CLOCK_SKEW = timedelta(minutes=5)
++
+ class Strict(BaseModel):
+     model_config = ConfigDict(strict=True, extra='forbid')
+ 
+@@ -70,10 +72,14 @@ class TrustRegistry:
+             Ed25519PublicKey.from_public_bytes(trust[1]).verify(sig,message)
+         except (ValueError,InvalidSignature) as exc:
+             raise ValueError('signature verification failed') from None
++        # Student fix (Q1): a valid signature on a future-dated event lets a key holder pre-date evidence.
++        now = collected_at or datetime.now(timezone.utc)
++        if env.event.observed_at > now + MAX_CLOCK_SKEW:
++            raise ValueError('event observed_at is in the future beyond allowed clock skew')
+         safe = RawEvent.model_validate(env.event.model_copy(update={'summary':redact(env.event.summary),'source_verified':True}).model_dump())
+         receipt = ProvenanceReceipt(event_id=safe.event_id,source=env.source,key_id=env.key_id,
+             payload_sha256=hashlib.sha256(message).hexdigest(),signature_verified=True,origin_verified=True,
+-            collected_at=collected_at or datetime.now(timezone.utc),transport=transport,locator=locator)
++            collected_at=now,transport=transport,locator=locator)
+         return safe, receipt
+ 
+ def sign_demo(event:RawEvent,key_id:str, private:Ed25519PrivateKey) -> SignedEnvelope:
+diff --git a/module3/project04/project04_gate_d2/tests/test_d1_student_hardening.py b/module3/project04/project04_gate_d2/tests/test_d1_student_hardening.py
+new file mode 100644
+index 0000000..293a4cd
+--- /dev/null
++++ b/module3/project04/project04_gate_d2/tests/test_d1_student_hardening.py
+@@ -0,0 +1,65 @@
++"""D1 student tests carried into D2 (P2, P4-P8). Each failed on the original code."""
++import json
++from pathlib import Path
++import pytest
++from pydantic import ValidationError
++from evidence.contracts import Manifest, RawEvent
++from evidence.pipeline import ZERO, assemble, decode_line, hash_step, load_jsonl, redact, verify
++
++LINES = (Path(__file__).resolve().parents[1] / "fixtures/synthetic_trace.jsonl").read_text().splitlines()
++
++def rechain(base, events):
++    """What a holder of the data can do: rebuild a self-consistent chain around chosen events."""
++    prev, recs = ZERO, []
++    for i, ev in enumerate(events, 1):
++        h = hash_step(prev, i, RawEvent.model_validate_json(json.dumps(ev)))
++        recs.append({'sequence': i, 'event': ev, 'previous_sha256': prev, 'record_sha256': h}); prev = h
++    srcs = sorted({e['source'] for e in events})
++    return Manifest.model_validate_json(json.dumps(dict(base, records=recs, event_count=len(recs), sources=srcs,
++        first_sha256=recs[0]['record_sha256'], final_sha256=prev,
++        all_sources_verified=all(e['source_verified'] for e in events))))
++
++@pytest.fixture
++def base():
++    return json.loads(assemble(load_jsonl('\n'.join(LINES))).model_dump_json())
++
++def test_input_cannot_claim_source_verified():
++    e = json.loads(LINES[0]); e['source_verified'] = True
++    with pytest.raises(ValueError, match='source_verified'):
++        decode_line(json.dumps(e))
++    with pytest.raises(ValueError, match='line 1'):
++        load_jsonl(json.dumps(e))
++
++def test_verified_flag_alone_is_not_proof_d2(base):
++    """D2 limitation: a hand-built manifest can claim all_sources_verified; only receipts/signatures prove it."""
++    evs = [r['event'] for r in base['records']]
++    for e in evs: e['source_verified'] = True
++    m = rechain(base, evs)
++    assert verify(m) and m.all_sources_verified
++
++def test_verify_rejects_out_of_order_chain(base):
++    assert not verify(rechain(base, [r['event'] for r in base['records']][::-1]))
++
++def test_verify_rejects_duplicate_event_ids(base):
++    e = base['records'][0]['event']
++    assert not verify(rechain(base, [e, e]))
++
++def test_verify_rejects_unredacted_summary(base):
++    e = dict(base['records'][0]['event'], summary='password=hunter2')
++    assert not verify(rechain(base, [e]))
++
++@pytest.mark.parametrize('s', ['Bearer: abc.def.ghi', 'token eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJ4In0.sig'])
++def test_redaction_variants(s):
++    assert 'abc.def' not in redact(s) and 'eyJzdWIi' not in redact(s)
++
++def test_jwt_in_ref_rejected():
++    e = json.loads(LINES[0]); e['evidence_ref'] = 'eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJhZ2VudCJ9.c2ln'
++    with pytest.raises(ValidationError):
++        decode_line(json.dumps(e))
++
++def test_full_regeneration_still_passes_limitation(base):
++    """Documents README point 3: a holder can change a decision and regenerate; only an external anchor catches it."""
++    evs = [json.loads(l) for l in LINES]
++    evs[1]['outcome'] = 'allow'; evs[1]['summary'] = 'Within assigned account permissions'
++    forged = assemble(load_jsonl('\n'.join(json.dumps(v) for v in evs)))
++    assert verify(forged) and forged.final_sha256 != base['final_sha256']
+diff --git a/module3/project04/project04_gate_d2/tests/test_d2_student_hardening.py b/module3/project04/project04_gate_d2/tests/test_d2_student_hardening.py
+new file mode 100644
+index 0000000..ebe1980
+--- /dev/null
++++ b/module3/project04/project04_gate_d2/tests/test_d2_student_hardening.py
+@@ -0,0 +1,49 @@
++"""Student D2 tests (Q1, Q4). Each failed on the original D2 code."""
++import base64, json
++from datetime import datetime, timezone, timedelta
++from pathlib import Path
++from uuid import uuid4
++import pytest
++from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
++from cryptography.hazmat.primitives import serialization
++from evidence.pipeline import load_jsonl
++from evidence.provenance import sign_demo, TrustRegistry
++from collectors.ingest import ingest_lines
++from collectors.cli import read_config
++
++RAW = load_jsonl(Path('fixtures/synthetic_trace.jsonl').read_text())
++
++@pytest.fixture
++def keyreg():
++    k = Ed25519PrivateKey.generate()
++    pub = base64.b64encode(k.public_key().public_bytes(encoding=serialization.Encoding.Raw, format=serialization.PublicFormat.Raw)).decode()
++    return k, TrustRegistry.from_config({'keys': [{'key_id': 'jwt.k1', 'source': 'jwt', 'public_key_b64': pub}]})
++
++def signed(k, when):
++    return sign_demo(RAW[0].model_copy(update={'event_id': uuid4(), 'observed_at': when}), 'jwt.k1', k).model_dump_json()
++
++def test_future_dated_signed_event_quarantined(keyreg):
++    k, reg = keyreg
++    out = ingest_lines([('jwt', 'loc/1', signed(k, datetime.now(timezone.utc) + timedelta(days=1)))], reg)
++    assert not out.receipts and len(out.quarantine) == 1
++
++def test_small_clock_skew_allowed(keyreg):
++    k, reg = keyreg
++    out = ingest_lines([('jwt', 'loc/1', signed(k, datetime.now(timezone.utc) + timedelta(minutes=2)))], reg)
++    assert len(out.receipts) == 1
++
++def test_old_event_replayed_into_window_quarantined(keyreg):
++    k, reg = keyreg
++    now = datetime.now(timezone.utc); ms = int(now.timestamp() * 1000)
++    old = signed(k, datetime(2000, 1, 1, tzinfo=timezone.utc)); fresh = signed(k, now)
++    out = ingest_lines([('jwt', 'loc/1', old), ('jwt', 'loc/2', fresh)], reg, window_ms=(ms - 60_000, ms + 60_000))
++    assert len(out.receipts) == 1 and len(out.quarantine) == 1
++
++def test_cloudformation_named_group_allowed_but_arbitrary_refused(tmp_path):
++    ok = tmp_path / 'ok.json'
++    ok.write_text(json.dumps({'keys': [], 'log_groups': [{'source': 'jwt', 'log_group': 'seir-m3-project04-b3-GatewayLogs-X'}]}))
++    read_config(ok)
++    bad = tmp_path / 'bad.json'
++    bad.write_text(json.dumps({'keys': [], 'log_groups': [{'source': 'jwt', 'log_group': '/aws/lambda/anything'}]}))
++    with pytest.raises(ValueError):
++        read_config(bad)

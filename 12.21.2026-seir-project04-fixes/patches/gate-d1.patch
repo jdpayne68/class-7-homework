@@ -1,0 +1,137 @@
+diff --git a/module3/project04/project04_gate_d1/evidence/contracts.py b/module3/project04/project04_gate_d1/evidence/contracts.py
+index 1e1a28f..3c3a33c 100644
+--- a/module3/project04/project04_gate_d1/evidence/contracts.py
++++ b/module3/project04/project04_gate_d1/evidence/contracts.py
+@@ -3,8 +3,11 @@ from datetime import datetime
+ from enum import Enum
+ from typing import Literal
+ from uuid import UUID
++import re
+ from pydantic import BaseModel, ConfigDict, Field, model_validator
+ 
++JWT_SHAPE = re.compile(r'eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+')
++
+ class Strict(BaseModel):
+     model_config = ConfigDict(extra='forbid', strict=True, validate_assignment=True)
+ 
+@@ -32,6 +35,10 @@ class RawEvent(Strict):
+     def timezone_required(self):
+         if self.observed_at.tzinfo is None or self.observed_at.utcoffset() is None:
+             raise ValueError('observed_at needs timezone')
++        # Student fix (P8): ref fields allow '.', '-', '_', so a raw JWT would fit; refuse JWT-shaped refs.
++        for name in ('actor_ref', 'resource_ref', 'evidence_ref'):
++            if JWT_SHAPE.search(getattr(self, name)):
++                raise ValueError(f'{name} looks like a raw JWT')
+         return self
+ 
+ class EvidenceRecord(Strict):
+diff --git a/module3/project04/project04_gate_d1/evidence/pipeline.py b/module3/project04/project04_gate_d1/evidence/pipeline.py
+index 9372467..661c59b 100644
+--- a/module3/project04/project04_gate_d1/evidence/pipeline.py
++++ b/module3/project04/project04_gate_d1/evidence/pipeline.py
+@@ -8,7 +8,7 @@ from .contracts import RawEvent, Manifest, EvidenceRecord
+ 
+ ZERO = '0' * 64
+ # Do not store raw bearer tokens, credentials, account balance or private keys.
+-SENSITIVE = re.compile(r'(?i)(bearer\s+[A-Za-z0-9._~+/-]+|(?:password|secret|api[_-]?key|access[_-]?token|balance[_-]?cents)\s*[:=]\s*[^\s,;]+|-----BEGIN\s+(?:RSA\s+)?PRIVATE\s+KEY-----)')
++SENSITIVE = re.compile(r'(?i)(bearer[\s:]+[A-Za-z0-9._~+/-]+|eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*|(?:password|secret|api[_-]?key|access[_-]?token|balance[_-]?cents)\s*[:=]\s*[^\s,;]+|-----BEGIN\s+(?:RSA\s+)?PRIVATE\s+KEY-----)')
+ 
+ def redact(s: str) -> str:
+     return SENSITIVE.sub('[REDACTED]', s)
+@@ -19,6 +19,9 @@ def canonical(data: dict) -> bytes:
+ def decode_line(line: str) -> RawEvent:
+     # JSON validation parses UUID and ISO timestamps before strict field checks.
+     obj = RawEvent.model_validate_json(line)
++    # Student fix (P2): D1 has no authenticated adapter, so an input line may not claim verification.
++    if obj.source_verified:
++        raise ValueError('source_verified=true cannot be asserted by input; only an authenticated D2 adapter may set it')
+     safe = obj.model_copy(update={'summary': redact(obj.summary)})
+     return RawEvent.model_validate(safe.model_dump())
+ 
+@@ -57,6 +60,17 @@ def verify(manifest: Manifest) -> bool:
+             return False
+         if all(r.event.source_verified for r in manifest.records) != manifest.all_sources_verified:
+             return False
++        # Student fixes (P2/P4/P5/P6): the verifier enforces the same contract the builder does.
++        events = [r.event for r in manifest.records]
++        if any(e.source_verified for e in events):
++            return False
++        if len({e.event_id for e in events}) != len(events):
++            return False
++        keys = [(e.observed_at.astimezone(timezone.utc), str(e.event_id)) for e in events]
++        if keys != sorted(keys):
++            return False
++        if any(redact(e.summary) != e.summary for e in events):
++            return False
+         prev = ZERO
+         for seq, r in enumerate(manifest.records, 1):
+             if r.sequence != seq or r.previous_sha256 != prev or hash_step(prev, seq, r.event) != r.record_sha256:
+diff --git a/module3/project04/project04_gate_d1/tests/test_student_hardening.py b/module3/project04/project04_gate_d1/tests/test_student_hardening.py
+new file mode 100644
+index 0000000..c6389ab
+--- /dev/null
++++ b/module3/project04/project04_gate_d1/tests/test_student_hardening.py
+@@ -0,0 +1,63 @@
++"""Student adversarial tests for D1 (P2, P4-P8). Each failed on the original code."""
++import json
++from pathlib import Path
++import pytest
++from pydantic import ValidationError
++from evidence.contracts import Manifest, RawEvent
++from evidence.pipeline import ZERO, assemble, decode_line, hash_step, load_jsonl, redact, verify
++
++LINES = (Path(__file__).resolve().parents[1] / 'fixtures/synthetic_trace.jsonl').read_text().splitlines()
++
++def rechain(base, events):
++    """What a holder of the data can do: rebuild a self-consistent chain around chosen events."""
++    prev, recs = ZERO, []
++    for i, ev in enumerate(events, 1):
++        h = hash_step(prev, i, RawEvent.model_validate_json(json.dumps(ev)))
++        recs.append({'sequence': i, 'event': ev, 'previous_sha256': prev, 'record_sha256': h}); prev = h
++    srcs = sorted({e['source'] for e in events})
++    return Manifest.model_validate_json(json.dumps(dict(base, records=recs, event_count=len(recs), sources=srcs,
++        first_sha256=recs[0]['record_sha256'], final_sha256=prev,
++        all_sources_verified=all(e['source_verified'] for e in events))))
++
++@pytest.fixture
++def base():
++    return json.loads(assemble(load_jsonl('\n'.join(LINES))).model_dump_json())
++
++def test_input_cannot_claim_source_verified():
++    e = json.loads(LINES[0]); e['source_verified'] = True
++    with pytest.raises(ValueError, match='source_verified'):
++        decode_line(json.dumps(e))
++    with pytest.raises(ValueError, match='line 1'):
++        load_jsonl(json.dumps(e))
++
++def test_verify_rejects_forged_verified_flag(base):
++    evs = [r['event'] for r in base['records']]
++    for e in evs: e['source_verified'] = True
++    assert not verify(rechain(base, evs))
++
++def test_verify_rejects_out_of_order_chain(base):
++    assert not verify(rechain(base, [r['event'] for r in base['records']][::-1]))
++
++def test_verify_rejects_duplicate_event_ids(base):
++    e = base['records'][0]['event']
++    assert not verify(rechain(base, [e, e]))
++
++def test_verify_rejects_unredacted_summary(base):
++    e = dict(base['records'][0]['event'], summary='password=hunter2')
++    assert not verify(rechain(base, [e]))
++
++@pytest.mark.parametrize('s', ['Bearer: abc.def.ghi', 'token eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJ4In0.sig'])
++def test_redaction_variants(s):
++    assert 'abc.def' not in redact(s) and 'eyJzdWIi' not in redact(s)
++
++def test_jwt_in_ref_rejected():
++    e = json.loads(LINES[0]); e['evidence_ref'] = 'eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJhZ2VudCJ9.c2ln'
++    with pytest.raises(ValidationError):
++        decode_line(json.dumps(e))
++
++def test_full_regeneration_still_passes_limitation(base):
++    """Documents README point 3: a holder can change a decision and regenerate; only an external anchor catches it."""
++    evs = [json.loads(l) for l in LINES]
++    evs[1]['outcome'] = 'allow'; evs[1]['summary'] = 'Within assigned account permissions'
++    forged = assemble(load_jsonl('\n'.join(json.dumps(v) for v in evs)))
++    assert verify(forged) and forged.final_sha256 != base['final_sha256']

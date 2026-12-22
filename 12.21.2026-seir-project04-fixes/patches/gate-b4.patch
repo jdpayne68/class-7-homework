@@ -1,0 +1,169 @@
+diff --git a/module3/project04/project04_gate_b4/Dockerfile.opa b/module3/project04/project04_gate_b4/Dockerfile.opa
+index 6db3e9d..3c6499a 100644
+--- a/module3/project04/project04_gate_b4/Dockerfile.opa
++++ b/module3/project04/project04_gate_b4/Dockerfile.opa
+@@ -1,4 +1,4 @@
+ FROM openpolicyagent/opa:1.10.1
+ COPY policies /policies
+ ENTRYPOINT ["/opa"]
+-CMD ["run", "--server", "--addr=127.0.0.1:8181", "--log-level=warn", "/policies/banking.rego"]
++CMD ["run", "--server", "--addr=127.0.0.1:8181", "--log-level=error", "/policies/banking.rego"]
+diff --git a/module3/project04/project04_gate_b4/b2/identity.py b/module3/project04/project04_gate_b4/b2/identity.py
+index 589047e..9f96650 100644
+--- a/module3/project04/project04_gate_b4/b2/identity.py
++++ b/module3/project04/project04_gate_b4/b2/identity.py
+@@ -5,12 +5,15 @@ claims. Providers issuing opaque tokens require introspection, not this verifier
+ """
+ from __future__ import annotations
+ import os
++import re
+ from urllib.parse import urlsplit
+ import jwt
+ from pydantic import ValidationError
+ from jwt import PyJWKClient, InvalidTokenError
+ from b2.contracts import Principal
+ 
++ACCOUNT_ROLE = re.compile(r'account\.([1-9][0-9]{0,9})')
++
+ class AuthenticationFailed(Exception):
+     pass
+ 
+@@ -45,13 +48,17 @@ class JWTVerifier:
+                                 issuer=self.issuer, options={'require': ['iss','sub','aud','exp','iat','nbf']}, leeway=30)
+             if claims.get('token_use') == 'id':
+                 raise AuthenticationFailed('id_token_not_allowed')
+-            if not isinstance(claims.get('scope',''), str):
++            # Entra ID v2 access tokens carry delegated scopes in `scp`, not `scope`.
++            raw_scope = claims['scope'] if 'scope' in claims else claims.get('scp', '')
++            if not isinstance(raw_scope, str):
+                 raise AuthenticationFailed('invalid_scope')
+-            scopes = claims.get('scope','').split()
++            scopes = raw_scope.split()
+             roles = claims.get('roles',[])
+-            accounts = claims.get('account_ids',[])
+             if not isinstance(roles,list) or any(not isinstance(x,str) for x in roles):
+                 raise AuthenticationFailed('invalid_roles')
++            # Entra has no integer-list claim: derive grants from app roles named `account.<id>`.
++            accounts = claims['account_ids'] if 'account_ids' in claims else sorted(
++                {int(m.group(1)) for r in roles if (m := ACCOUNT_ROLE.fullmatch(r))})
+             if not isinstance(accounts,list) or any(type(x) is not int or x <= 0 for x in accounts):
+                 raise AuthenticationFailed('invalid_accounts')
+             if not (claims.get('client_id') or claims.get('azp')):
+diff --git a/module3/project04/project04_gate_b4/b3/serve_bank_tls.py b/module3/project04/project04_gate_b4/b3/serve_bank_tls.py
+index 502ae30..489933b 100644
+--- a/module3/project04/project04_gate_b4/b3/serve_bank_tls.py
++++ b/module3/project04/project04_gate_b4/b3/serve_bank_tls.py
+@@ -1,4 +1,5 @@
+ """Private TLS endpoint; key material injected from Secrets Manager by ECS."""
++import logging
+ import os
+ import tempfile
+ import uvicorn
+@@ -6,6 +7,8 @@ from pathlib import Path
+ 
+ 
+ def main():
++    # Same as A4 entry points: without this, INFO audit events are dropped (root logger defaults to WARNING).
++    logging.basicConfig(level=logging.INFO, format="%(message)s")
+     if os.getenv("B3_PRIVATE_ONLY") != "yes":
+         raise SystemExit("B3_PRIVATE_ONLY=yes required")
+     cert = os.getenv("BANK_TLS_CERT_PEM", "")
+diff --git a/module3/project04/project04_gate_b4/b3/serve_proxy.py b/module3/project04/project04_gate_b4/b3/serve_proxy.py
+index 3390387..29708e2 100644
+--- a/module3/project04/project04_gate_b4/b3/serve_proxy.py
++++ b/module3/project04/project04_gate_b4/b3/serve_proxy.py
+@@ -1,4 +1,5 @@
+ """Fail closed: authorization proxy is the only network listener exposed by the task."""
++import logging
+ import os
+ import tempfile
+ from pathlib import Path
+@@ -16,6 +17,8 @@ def make_app():
+         upstream="http://127.0.0.1:8001/mcp")
+ 
+ if __name__ == "__main__":
++    # Same as A4 entry points: without this, INFO audit events are dropped (root logger defaults to WARNING).
++    logging.basicConfig(level=logging.INFO, format="%(message)s")
+     certificate = os.environ.get("MCP_TLS_CERT_PEM", "")
+     private_key = os.environ.get("MCP_TLS_KEY_PEM", "")
+     if "BEGIN CERTIFICATE" not in certificate or "PRIVATE KEY" not in private_key:
+diff --git a/module3/project04/project04_gate_b4/infra/b3.yaml b/module3/project04/project04_gate_b4/infra/b3.yaml
+index e338ce1..e48c49d 100644
+--- a/module3/project04/project04_gate_b4/infra/b3.yaml
++++ b/module3/project04/project04_gate_b4/infra/b3.yaml
+@@ -233,7 +233,7 @@ Resources:
+           Subnets: [!Ref PrivateSubnetA, !Ref PrivateSubnetB]
+           SecurityGroups: [!Ref BankSG]
+       ServiceRegistries:
+-        - {RegistryArn: !GetAtt BankDiscovery.Arn, ContainerName: bank-tls, ContainerPort: 8765}
++        - {RegistryArn: !GetAtt BankDiscovery.Arn}  # A records: ContainerName/Port are only valid for SRV
+   GatewayService:
+     Type: AWS::ECS::Service
+     DependsOn: [BankService, IngressProxy, IngressBank]
+@@ -250,7 +250,7 @@ Resources:
+           Subnets: [!Ref PrivateSubnetA, !Ref PrivateSubnetB]
+           SecurityGroups: [!Ref GatewaySG]
+       ServiceRegistries:
+-        - {RegistryArn: !GetAtt GatewayDiscovery.Arn, ContainerName: proxy-mcp, ContainerPort: 8000}
++        - {RegistryArn: !GetAtt GatewayDiscovery.Arn}  # A records: ContainerName/Port are only valid for SRV
+ Outputs:
+   ClusterArn: {Value: !Ref ClusterArn}
+   GatewayServiceName: {Value: !GetAtt GatewayService.Name}
+diff --git a/module3/project04/project04_gate_b4/requirements.txt b/module3/project04/project04_gate_b4/requirements.txt
+index 4e8f39b..542f8f1 100644
+--- a/module3/project04/project04_gate_b4/requirements.txt
++++ b/module3/project04/project04_gate_b4/requirements.txt
+@@ -6,3 +6,4 @@ uvicorn>=0.30,<1
+ psycopg[binary]>=3.2,<4
+ PyJWT[crypto]>=2.9,<3
+ pytest>=8,<10
++PyYAML>=6,<7  # tests/test_b3_stack.py imports yaml
+diff --git a/module3/project04/project04_gate_b4/scripts/b4_verify_aws_readonly.sh b/module3/project04/project04_gate_b4/scripts/b4_verify_aws_readonly.sh
+index 0a39d09..b50927e 100644
+--- a/module3/project04/project04_gate_b4/scripts/b4_verify_aws_readonly.sh
++++ b/module3/project04/project04_gate_b4/scripts/b4_verify_aws_readonly.sh
+@@ -24,7 +24,7 @@ for sg_name in GatewaySG BankSG ClientSG; do
+    # Not every template revision exports all SG outputs: fallback to describe-stack-resource.
+    sg=$(aws cloudformation describe-stack-resource --stack-name "$B3_STACK" --logical-resource-id "$sg_name" --region "$AWS_REGION" --query StackResourceDetail.PhysicalResourceId --output text)
+  fi
+- aws ec2 describe-security-groups --region "$AWS_REGION" --group-ids "$sg" --query 'SecurityGroups[0].{GroupId:GroupId,Ingress:IpPermissions,Egress:IpPermissions}' --output json
++ aws ec2 describe-security-groups --region "$AWS_REGION" --group-ids "$sg" --query 'SecurityGroups[0].{GroupId:GroupId,Ingress:IpPermissions,Egress:IpPermissionsEgress}' --output json
+  done
+ cat <<'EOF'
+ Manual security review required: confirm no public task IP, no ingress to :8001/:8181, source SG on :8000, only gateway SG to :8765, only bank SG to RDS 5432.
+diff --git a/module3/project04/project04_gate_b4/tests/test_b2.py b/module3/project04/project04_gate_b4/tests/test_b2.py
+index b6a3c09..7bcfdd2 100644
+--- a/module3/project04/project04_gate_b4/tests/test_b2.py
++++ b/module3/project04/project04_gate_b4/tests/test_b2.py
+@@ -119,3 +119,31 @@ def test_opa_list_response_fails_closed():
+     import asyncio
+     with pytest.raises(PolicyUnavailable):
+         asyncio.run(a.decide(AuthorizationInput(principal=p,request=ToolRequest(tool='get_account_summary',account_id=1,purpose='audit'))))
++
++# --- Entra ID v2 claim mapping (scp + account.<id> app roles) ---
++def entra_token(**changes):
++    now=int(time.time())
++    payload=dict(iss=ISS,sub='chewbacca-pairwise',aud=AUD,exp=now+3600,iat=now,nbf=now,ver='2.0',
++        azp='entra-test-client',scp='banking:read',roles=['ledger_observer','account.1001'])
++    payload.update(changes)
++    return jwt.encode(payload,KEY,algorithm='RS256',headers={'kid':'test-key'})
++
++def test_entra_scp_and_account_role_allowed(client):
++    assert post(client,authorization=entra_token()).status_code==200
++
++def test_entra_account_role_does_not_grant_other_account(client):
++    assert post(client,payload=req(account_id=1002),authorization=entra_token()).status_code==403
++
++def test_entra_malformed_account_roles_grant_nothing(client):
++    bad=['ledger_observer','account.01','account.0','account.x','account.-1','Account.1001','account.1001 ']
++    assert post(client,authorization=entra_token(roles=bad)).status_code==403
++
++def test_entra_missing_scp_denied(client):
++    payload=jwt.decode(entra_token(),options={'verify_signature':False}); del payload['scp']
++    assert post(client,authorization=jwt.encode(payload,KEY,algorithm='RS256',headers={'kid':'test-key'})).status_code==403
++
++def test_entra_non_string_scp_rejected(client):
++    assert post(client,authorization=entra_token(scp=['banking:read'])).status_code==401
++
++def test_explicit_account_ids_claim_still_wins(client):
++    assert post(client,authorization=entra_token(account_ids=[])).status_code==403
