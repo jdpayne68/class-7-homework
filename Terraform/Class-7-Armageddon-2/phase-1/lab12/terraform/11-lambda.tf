@@ -1,0 +1,95 @@
+data "archive_file" "application" {
+  type        = "zip"
+  source_file = "${path.module}/../code/protected_api_handler.py"
+  output_path = "${path.module}/../build/protected-api.zip"
+}
+
+resource "aws_lambda_function" "application" {
+  function_name = local.function_names.application
+  description   = "Small API Lambda protected by API Gateway and AWS WAF"
+  role          = aws_iam_role.application.arn
+  runtime       = "python3.12"
+  handler       = "protected_api_handler.lambda_handler"
+  filename      = data.archive_file.application.output_path
+
+  source_code_hash = data.archive_file.application.output_base64sha256
+  memory_size      = 256
+  timeout          = 10
+
+  depends_on = [
+    aws_cloudwatch_log_group.application,
+    aws_iam_role_policy_attachment.application_basic,
+  ]
+}
+
+data "archive_file" "analyzer" {
+  type        = "zip"
+  source_file = "${path.module}/../code/waf_bedrock_analyzer.py"
+  output_path = "${path.module}/../build/waf-analyzer.zip"
+}
+
+resource "aws_lambda_function" "analyzer" {
+  function_name = local.function_names.analyzer
+  description   = "Reads recent WAF logs, stores normalized events, and requests a Bedrock summary"
+  role          = aws_iam_role.analyzer.arn
+  runtime       = "python3.12"
+  handler       = "waf_bedrock_analyzer.lambda_handler"
+  filename      = data.archive_file.analyzer.output_path
+
+  source_code_hash = data.archive_file.analyzer.output_base64sha256
+  memory_size      = 512
+  timeout          = 60
+
+  environment {
+    variables = {
+      WAF_LOG_GROUP    = aws_cloudwatch_log_group.waf_logs.name
+      DYNAMODB_TABLE   = aws_dynamodb_table.waf_events.name
+      BEDROCK_MODEL_ID = var.bedrock_model_id
+      LOOKBACK_MINUTES = "10"
+      MAX_LOG_EVENTS   = "25"
+    }
+  }
+
+  depends_on = [
+    aws_cloudwatch_log_group.analyzer,
+    aws_iam_role_policy_attachment.analyzer_basic,
+    aws_iam_role_policy.analyzer,
+  ]
+}
+
+data "archive_file" "correlation" {
+  type        = "zip"
+  source_file = "${path.module}/../code/waf_threat_correlation_agent.py"
+  output_path = "${path.module}/../build/threat-correlation.zip"
+}
+
+resource "aws_lambda_function" "correlation" {
+  function_name = local.function_names.correlation
+  description   = "Correlates stored WAF telemetry into deterministic security findings"
+  role          = aws_iam_role.correlation.arn
+  runtime       = "python3.12"
+  handler       = "waf_threat_correlation_agent.lambda_handler"
+  filename      = data.archive_file.correlation.output_path
+
+  source_code_hash = data.archive_file.correlation.output_base64sha256
+  memory_size      = 512
+  timeout          = 120
+
+  environment {
+    variables = {
+      WAF_EVENTS_TABLE           = aws_dynamodb_table.waf_events.name
+      CORRELATION_FINDINGS_TABLE = aws_dynamodb_table.correlation_findings.name
+      BEDROCK_MODEL_ID           = var.bedrock_model_id
+      CORRELATION_WINDOW_MINUTES = "60"
+      MINIMUM_EVENT_COUNT        = "3"
+      MAX_EVENTS                 = "500"
+      ADMIN_URI_KEYWORDS         = "admin,login,signin,auth,token,cognito"
+    }
+  }
+
+  depends_on = [
+    aws_cloudwatch_log_group.correlation,
+    aws_iam_role_policy_attachment.correlation_basic,
+    aws_iam_role_policy.correlation,
+  ]
+}

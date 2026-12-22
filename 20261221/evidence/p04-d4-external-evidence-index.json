@@ -1,0 +1,90 @@
+[
+  {
+    "control_id": "D4-01",
+    "filename": "p04-b4-SECURITY-REPORT.md",
+    "description": "B4 live matrix JWT-01..05: Entra v2 access token accepted; ID token, wrong audience, expired and unsigned rejected",
+    "reviewer": "student-self-review-pending-instructor",
+    "reviewed_at": "2026-12-22T04:42:00Z",
+    "verified_observation": true
+  },
+  {
+    "control_id": "D4-01",
+    "filename": "p04-b3-SUBMISSION.md",
+    "description": "B3 positive smoke 8/8 with Entra token; issuer, audience and JWKS configuration recorded",
+    "reviewer": "student-self-review-pending-instructor",
+    "reviewed_at": "2026-12-22T04:42:00Z",
+    "verified_observation": true
+  },
+  {
+    "control_id": "D4-02",
+    "filename": "p04-b4-SECURITY-REPORT.md",
+    "description": "B4 OPA-01/03 deny out-of-scope account, OK-01 allow entitled account; proxy audit reason codes",
+    "reviewer": "student-self-review-pending-instructor",
+    "reviewed_at": "2026-12-22T04:42:00Z",
+    "verified_observation": true
+  },
+  {
+    "control_id": "D4-03",
+    "filename": "p04-b4-SECURITY-REPORT.md",
+    "description": "B4 TOOL-01/02 unknown and write tools refused; PRM prompt-injection checks; A4 MCP retired 0/0",
+    "reviewer": "student-self-review-pending-instructor",
+    "reviewed_at": "2026-12-22T04:42:00Z",
+    "verified_observation": true
+  },
+  {
+    "control_id": "D4-04",
+    "filename": "p04-d2-live.json",
+    "description": "D2 live CloudWatch collection: 2 signed events verified, 6 adversarial lines quarantined, read-only role",
+    "reviewer": "student-self-review-pending-instructor",
+    "reviewed_at": "2026-12-22T04:42:00Z",
+    "verified_observation": true
+  },
+  {
+    "control_id": "D4-04",
+    "filename": "p04-d2-b3-unsigned.json",
+    "description": "D2 live: 53 real unsigned B3 proxy lines quarantined, none upgraded to verified",
+    "reviewer": "student-self-review-pending-instructor",
+    "reviewed_at": "2026-12-22T04:42:00Z",
+    "verified_observation": true
+  },
+  {
+    "control_id": "D4-04",
+    "filename": "p04-d3-live-assessment.json",
+    "description": "D3 checker re-read CloudWatch and re-verified signatures: FAIL, only jwt source instrumented",
+    "reviewer": "student-self-review-pending-instructor",
+    "reviewed_at": "2026-12-22T04:42:00Z",
+    "verified_observation": true
+  },
+  {
+    "control_id": "D4-05",
+    "filename": "p04-c2-crewai-bedrock-report.json",
+    "description": "C2 CrewAI on Bedrock Haiku 4.5: strict Pydantic report, 4 specialists, no actions, code-computed severity",
+    "reviewer": "student-self-review-pending-instructor",
+    "reviewed_at": "2026-12-22T04:42:00Z",
+    "verified_observation": true
+  },
+  {
+    "control_id": "D4-06",
+    "filename": "p04-c4-SUBMISSION.md",
+    "description": "C4 eight distinct ECS tasks on one Postgres checkpoint thread: pause, inspect, reject, duplicate and terminal refused",
+    "reviewer": "student-self-review-pending-instructor",
+    "reviewed_at": "2026-12-22T04:42:00Z",
+    "verified_observation": true
+  },
+  {
+    "control_id": "D4-07",
+    "filename": "p04-b4-SECURITY-REPORT.md",
+    "description": "B4 TLS-01..03 hostname-verified bank hop; NET-01..04 security group reachability",
+    "reviewer": "student-self-review-pending-instructor",
+    "reviewed_at": "2026-12-22T04:42:00Z",
+    "verified_observation": true
+  },
+  {
+    "control_id": "D4-07",
+    "filename": "p04-c4-SUBMISSION.md",
+    "description": "C4 task SG has no path to banking RDS; checkpoint RDS private and encrypted; separate secrets",
+    "reviewer": "student-self-review-pending-instructor",
+    "reviewed_at": "2026-12-22T04:42:00Z",
+    "verified_observation": true
+  }
+]

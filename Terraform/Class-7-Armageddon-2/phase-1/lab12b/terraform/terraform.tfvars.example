@@ -1,0 +1,5 @@
+aws_region       = "us-east-1"
+project_name     = "armageddon-lab12b"
+bedrock_model_id = "anthropic.claude-3-haiku-20240307-v1:0"
+notification_email = ""
+report_bucket_name = ""

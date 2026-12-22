@@ -1,0 +1,193 @@
+{
+    "tasks": [
+        {
+            "attachments": [
+                {
+                    "id": "15e91cc7-e5aa-4971-b08e-f7dea231e799",
+                    "type": "ElasticNetworkInterface",
+                    "status": "ATTACHED",
+                    "details": [
+                        {
+                            "name": "subnetId",
+                            "value": "subnet-0c64251d44dd07e83"
+                        },
+                        {
+                            "name": "networkInterfaceId",
+                            "value": "eni-0c8a41cf93aee2ce3"
+                        },
+                        {
+                            "name": "macAddress",
+                            "value": "02:ff:d0:d2:60:af"
+                        },
+                        {
+                            "name": "privateDnsName",
+                            "value": "ip-10-72-10-113.ec2.internal"
+                        },
+                        {
+                            "name": "privateIPv4Address",
+                            "value": "10.72.10.113"
+                        }
+                    ]
+                }
+            ],
+            "attributes": [
+                {
+                    "name": "ecs.cpu-architecture",
+                    "value": "x86_64"
+                }
+            ],
+            "availabilityZone": "us-east-1a",
+            "clusterArn": "arn:aws:ecs:us-east-1:111122223333:cluster/seir-lab02-cobol-Cluster-iIVtM6hSEZk3",
+            "connectivity": "CONNECTED",
+            "connectivityAt": "2026-12-20T14:07:46.889000-06:00",
+            "containers": [
+                {
+                    "containerArn": "arn:aws:ecs:us-east-1:111122223333:container/seir-lab02-cobol-Cluster-iIVtM6hSEZk3/e9357a44f28f4e7eaf22647434c3788e/fa7d0142-db2b-4e41-869d-1daead1196ae",
+                    "taskArn": "arn:aws:ecs:us-east-1:111122223333:task/seir-lab02-cobol-Cluster-iIVtM6hSEZk3/e9357a44f28f4e7eaf22647434c3788e",
+                    "name": "cobol-api",
+                    "image": "111122223333.dkr.ecr.us-east-1.amazonaws.com/seir-lab02-cobol@sha256:dac923064086f29f405b715f9fa71d8b3ddbfe6fc7d185420045575d65daaeba",
+                    "imageDigest": "sha256:dac923064086f29f405b715f9fa71d8b3ddbfe6fc7d185420045575d65daaeba",
+                    "runtimeId": "e9357a44f28f4e7eaf22647434c3788e-0069230633",
+                    "lastStatus": "RUNNING",
+                    "networkBindings": [],
+                    "networkInterfaces": [
+                        {
+                            "attachmentId": "15e91cc7-e5aa-4971-b08e-f7dea231e799",
+                            "privateIpv4Address": "10.72.10.113"
+                        }
+                    ],
+                    "healthStatus": "UNKNOWN",
+                    "cpu": "0"
+                }
+            ],
+            "cpu": "256",
+            "createdAt": "2026-12-20T14:07:41.952000-06:00",
+            "desiredStatus": "RUNNING",
+            "enableExecuteCommand": false,
+            "group": "service:seir-lab02-cobol-Service-sBpZM53WqlSj",
+            "healthStatus": "UNKNOWN",
+            "lastStatus": "RUNNING",
+            "launchType": "FARGATE",
+            "memory": "512",
+            "overrides": {
+                "containerOverrides": [
+                    {
+                        "name": "cobol-api"
+                    }
+                ],
+                "inferenceAcceleratorOverrides": []
+            },
+            "platformVersion": "1.4.0",
+            "platformFamily": "Linux",
+            "pullStartedAt": "2026-12-20T14:07:58.067000-06:00",
+            "pullStoppedAt": "2026-12-20T14:08:16.778000-06:00",
+            "startedAt": "2026-12-20T14:08:33.644000-06:00",
+            "startedBy": "ecs-svc/5276295746602175910",
+            "tags": [],
+            "taskArn": "arn:aws:ecs:us-east-1:111122223333:task/seir-lab02-cobol-Cluster-iIVtM6hSEZk3/e9357a44f28f4e7eaf22647434c3788e",
+            "taskDefinitionArn": "arn:aws:ecs:us-east-1:111122223333:task-definition/seir-m3-lab02:1",
+            "version": 4,
+            "ephemeralStorage": {
+                "sizeInGiB": 20
+            },
+            "fargateEphemeralStorage": {
+                "sizeInGiB": 20
+            }
+        },
+        {
+            "attachments": [
+                {
+                    "id": "afa50e9f-facb-4842-8ff9-115e55a87566",
+                    "type": "ElasticNetworkInterface",
+                    "status": "ATTACHED",
+                    "details": [
+                        {
+                            "name": "subnetId",
+                            "value": "subnet-0eaaf9f526b337b2d"
+                        },
+                        {
+                            "name": "networkInterfaceId",
+                            "value": "eni-063175d61336b22c4"
+                        },
+                        {
+                            "name": "macAddress",
+                            "value": "12:ff:fa:fa:25:87"
+                        },
+                        {
+                            "name": "privateDnsName",
+                            "value": "ip-10-72-11-150.ec2.internal"
+                        },
+                        {
+                            "name": "privateIPv4Address",
+                            "value": "10.72.11.150"
+                        }
+                    ]
+                }
+            ],
+            "attributes": [
+                {
+                    "name": "ecs.cpu-architecture",
+                    "value": "x86_64"
+                }
+            ],
+            "availabilityZone": "us-east-1b",
+            "clusterArn": "arn:aws:ecs:us-east-1:111122223333:cluster/seir-lab02-cobol-Cluster-iIVtM6hSEZk3",
+            "connectivity": "CONNECTED",
+            "connectivityAt": "2026-12-20T14:24:05.716000-06:00",
+            "containers": [
+                {
+                    "containerArn": "arn:aws:ecs:us-east-1:111122223333:container/seir-lab02-cobol-Cluster-iIVtM6hSEZk3/fe202187b2b24522a580045b079abb79/61213f1d-510e-431c-8e2c-86123c30e1bd",
+                    "taskArn": "arn:aws:ecs:us-east-1:111122223333:task/seir-lab02-cobol-Cluster-iIVtM6hSEZk3/fe202187b2b24522a580045b079abb79",
+                    "name": "cobol-api",
+                    "image": "111122223333.dkr.ecr.us-east-1.amazonaws.com/seir-lab02-cobol@sha256:dac923064086f29f405b715f9fa71d8b3ddbfe6fc7d185420045575d65daaeba",
+                    "imageDigest": "sha256:dac923064086f29f405b715f9fa71d8b3ddbfe6fc7d185420045575d65daaeba",
+                    "runtimeId": "fe202187b2b24522a580045b079abb79-0069230633",
+                    "lastStatus": "RUNNING",
+                    "networkBindings": [],
+                    "networkInterfaces": [
+                        {
+                            "attachmentId": "afa50e9f-facb-4842-8ff9-115e55a87566",
+                            "privateIpv4Address": "10.72.11.150"
+                        }
+                    ],
+                    "healthStatus": "UNKNOWN",
+                    "cpu": "0"
+                }
+            ],
+            "cpu": "256",
+            "createdAt": "2026-12-20T14:23:58.208000-06:00",
+            "desiredStatus": "RUNNING",
+            "enableExecuteCommand": false,
+            "group": "service:seir-lab02-cobol-Service-sBpZM53WqlSj",
+            "healthStatus": "UNKNOWN",
+            "lastStatus": "RUNNING",
+            "launchType": "FARGATE",
+            "memory": "512",
+            "overrides": {
+                "containerOverrides": [
+                    {
+                        "name": "cobol-api"
+                    }
+                ],
+                "inferenceAcceleratorOverrides": []
+            },
+            "platformVersion": "1.4.0",
+            "platformFamily": "Linux",
+            "pullStartedAt": "2026-12-20T14:24:15.458000-06:00",
+            "pullStoppedAt": "2026-12-20T14:24:19.707000-06:00",
+            "startedAt": "2026-12-20T14:24:29.092000-06:00",
+            "startedBy": "ecs-svc/5276295746602175910",
+            "tags": [],
+            "taskArn": "arn:aws:ecs:us-east-1:111122223333:task/seir-lab02-cobol-Cluster-iIVtM6hSEZk3/fe202187b2b24522a580045b079abb79",
+            "taskDefinitionArn": "arn:aws:ecs:us-east-1:111122223333:task-definition/seir-m3-lab02:1",
+            "version": 4,
+            "ephemeralStorage": {
+                "sizeInGiB": 20
+            },
+            "fargateEphemeralStorage": {
+                "sizeInGiB": 20
+            }
+        }
+    ],
+    "failures": []
+}

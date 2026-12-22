@@ -1,0 +1,8 @@
+Gate B3 finding 2 (2026-12-21 ~8:15 PM CST): gateway task crash loop after successful stack create
+Services showed 1/1 running, but OpaLogs had 4 task streams in minutes, each with (verbatim):
+  Error: invalid argument "warn" for "-l, --log-level" flag: must be one of {debug,info,error}
+Cause: Dockerfile.opa line 4 CMD uses --log-level=warn; openpolicyagent/opa:1.10.1 accepts only debug|info|error.
+The opa container is Essential: true (infra/b3.yaml), so each OPA exit stopped the whole gateway task and ECS replaced it.
+Proxy (https :8000) and MCP server (127.0.0.1:8001) started normally in every task; bank task healthy.
+Fix: Dockerfile.opa --log-level=error; image rebuilt with new tag b3-opafix (repo is IMMUTABLE); stack updated
+via class7/20261221/p04-b3-redeploy-existing-images.sh with OPA_TAG=b3-opafix. Tests still 63 passed.

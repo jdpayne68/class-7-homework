@@ -1,0 +1,10 @@
+aws_region         = "us-east-1"
+project_name       = "jacques-lab-d-cognito"
+environment        = "lab"
+stage_name         = "prod"
+log_retention_days = 7
+waf_rate_limit     = 100
+
+additional_tags = {
+  Course = "TheoWAF-Class-7"
+}

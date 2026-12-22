@@ -1,0 +1,30 @@
+# Local authentication data
+auth.json
+*token*.json
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+.venv/
+
+# Environment and secret files
+.env
+.env.*
+!.env.example
+
+# Terraform working files and state
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan*
+terraform.tfvars
+*.auto.tfvars
+crash.log
+crash.*.log
+
+# Generated Lambda deployment archives
+lambda/**/*.zip
+
+# macOS metadata
+.DS_Store

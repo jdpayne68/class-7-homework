@@ -1,0 +1,6 @@
+{
+    "taskArns": [
+        "arn:aws:ecs:us-east-1:111122223333:task/seir-lab02-cobol-Cluster-iIVtM6hSEZk3/bf4832511ad54a18837e923be52c06c6",
+        "arn:aws:ecs:us-east-1:111122223333:task/seir-lab02-cobol-Cluster-iIVtM6hSEZk3/e9357a44f28f4e7eaf22647434c3788e"
+    ]
+}

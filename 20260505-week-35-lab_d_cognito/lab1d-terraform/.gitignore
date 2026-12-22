@@ -1,0 +1,42 @@
+# Terraform working files and state
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfplan
+terraform/crash.log
+terraform/crash.*.log
+terraform/terraform.tfvars
+terraform/*.auto.tfvars
+terraform/*.auto.tfvars.json
+
+# Generated Lambda deployment packages
+*.zip
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local environment and credential files
+.env
+.env.*
+!.env.example
+auth*.json
+challenge*.json
+mfa*.json
+token*.json
+tokens*.json
+secrets/
+credentials/
+
+# Editors and macOS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Terraform saved plan files
+terraform/tfplan
+terraform/tfplan.*

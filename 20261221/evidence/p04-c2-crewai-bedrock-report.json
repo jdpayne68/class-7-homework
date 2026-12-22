@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "eb5e6a8c-e025-4515-90be-24130246a9e7",
+  "correlation_id": "14ce3e27-6f08-47e3-a915-a499cc4a3c4f",
+  "produced_at": "2026-12-22T03:31:47.033299Z",
+  "engine": "crewai",
+  "findings": [
+    {
+      "finding_id": "EC-evt-001-provenance",
+      "specialist": "EvidenceCollector",
+      "title": "Unverified Synthetic Source Evidence - evt-001",
+      "summary": "Evidence item evt-001 originates from 'synthetic_fixture' source with verification status marked False. No chain-of-custody documentation present. Source authenticity cannot be established - cannot distinguish genuine incident data from controlled test scenario. Missing temporal metadata, user/system identifiers, and contextual event description. Single isolated evidence point without supporting corroboration artifacts.",
+      "severity": "HIGH",
+      "evidence_ids": [
+        "evt-001"
+      ],
+      "control_refs": [
+        "NIST-AU-2",
+        "NIST-SI-4",
+        "CIS-6.2"
+      ]
+    },
+    {
+      "finding_id": "SA-evt-001-access-control",
+      "specialist": "SecurityAnalyst",
+      "title": "Tool Access Control Denial - Unvalidated Threat Indicator",
+      "summary": "Event type 'mcp_tool_denied' indicates access control system blocked tool access. While potentially representing unauthorized access attempt, policy violation, or anomalous behavior detection in production context, unverified status and synthetic source origin prevent threat confirmation. No supporting indicators of compromise, session identifiers, targeted resource identification, or account context available. Cannot establish genuine security threat versus test fixture simulation.",
+      "severity": "HIGH",
+      "evidence_ids": [
+        "evt-001"
+      ],
+      "control_refs": [
+        "NIST-AC-2",
+        "NIST-AC-3",
+        "CIS-5.3"
+      ]
+    },
+    {
+      "finding_id": "RA-evt-001-incomplete-assessment",
+      "specialist": "RiskAnalyst",
+      "title": "Insufficient Evidence for Risk Determination - Critical Gaps",
+      "summary": "Risk assessment suspended due to multiple unresolved evidence gaps. Synthetic source designation prevents real-world threat context establishment. Unverified status means no validation confirms event authenticity. Missing event timestamp, user identity, system/resource identification, event trigger description, and impact assessment data. Cannot determine risk severity, threat actor patterns, or business impact. Single isolated data point lacks corroboration for meaningful risk ranking.",
+      "severity": "HIGH",
+      "evidence_ids": [
+        "evt-001"
+      ],
+      "control_refs": [
+        "NIST-RA-3",
+        "ISO-31000",
+        "CIS-1.2"
+      ]
+    },
+    {
+      "finding_id": "CA-evt-001-control-mapping",
+      "specialist": "ComplianceAnalyst",
+      "title": "Control Mapping Gap - Unverified Evidence Prevents Framework Alignment",
+      "summary": "Evidence evt-001 cannot be mapped to specific control requirements without verification and contextual data. Synthetic source and unverified status prevent mapping to access control, audit logging, or incident response frameworks (NIST 800-53, CIS, ISO 27001). Missing user/system identifiers prevent accountability chain establishment. Cannot assess compliance posture regarding tool access authorization, policy enforcement, or incident documentation requirements. Assessment maintained for educational purposes only - no certification claim supported.",
+      "severity": "HIGH",
+      "evidence_ids": [
+        "evt-001"
+      ],
+      "control_refs": [
+        "NIST-AC-6",
+        "NIST-AU-12",
+        "ISO-27001-A.6.1.3"
+      ]
+    }
+  ],
+  "overall_severity": "HIGH",
+  "recommendations": [
+    "Obtain verification authentication from authoritative security system confirming evt-001 event authenticity and production environment source",
+    "Acquire complete temporal metadata including precise event timestamp and sequence correlation with related security events",
+    "Document full event context: user/account identifiers, targeted system/resource, specific access denial trigger, and tool access request details",
+    "Provide supporting corroboration artifacts including access logs, alert context, and any related security control activations",
+    "Establish chain-of-custody documentation confirming evidence originated from production systems rather than synthetic fixtures or test scenarios"
+  ],
+  "requires_human_review": true,
+  "actions_executed": []
+}

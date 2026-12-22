@@ -1,0 +1,55 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Project 04 Gate D2 - one signed-emitter log group plus separate write-only emitter and read-only collector roles
+Parameters:
+  OperatorUserArn:
+    Type: String
+    Description: IAM user allowed to assume the two roles
+  B3GatewayLogGroupName:
+    Type: String
+    Description: Existing B3 gateway log group (unsigned legacy logs) the collector may read
+Resources:
+  EmitterLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/ecs/seir-d2/jwt
+      RetentionInDays: 7
+  EmitterRole:
+    Type: AWS::IAM::Role
+    Properties:
+      Description: D2 signed emitter - may only write log events to the D2 jwt group
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - {Effect: Allow, Principal: {AWS: !Ref OperatorUserArn}, Action: 'sts:AssumeRole'}
+      Policies:
+        - PolicyName: WriteD2JwtStreamOnly
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ['logs:CreateLogStream', 'logs:PutLogEvents']
+                Resource:
+                  - !GetAtt EmitterLogGroup.Arn
+                  - !Sub 'arn:aws:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/ecs/seir-d2/jwt:log-stream:*'
+  CollectorRole:
+    Type: AWS::IAM::Role
+    Properties:
+      Description: D2 collector - read-only FilterLogEvents on two allowlisted groups
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - {Effect: Allow, Principal: {AWS: !Ref OperatorUserArn}, Action: 'sts:AssumeRole'}
+      Policies:
+        - PolicyName: FilterAllowlistedGroupsOnly
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: 'logs:FilterLogEvents'
+                Resource:
+                  - !GetAtt EmitterLogGroup.Arn
+                  - !Sub 'arn:aws:logs:${AWS::Region}:${AWS::AccountId}:log-group:${B3GatewayLogGroupName}:*'
+Outputs:
+  EmitterRoleArn: {Value: !GetAtt EmitterRole.Arn}
+  CollectorRoleArn: {Value: !GetAtt CollectorRole.Arn}
+  EmitterLogGroup: {Value: !Ref EmitterLogGroup}

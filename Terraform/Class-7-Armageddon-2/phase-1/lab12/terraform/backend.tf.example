@@ -1,0 +1,6 @@
+# Optional shared S3 backend.
+# Copy this file to 02-backend.tf and create backend.hcl from
+# backend.hcl.example before running terraform init.
+terraform {
+  backend "s3" {}
+}

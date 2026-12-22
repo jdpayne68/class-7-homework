@@ -1,0 +1,9 @@
+Gate B3 deploy attempt 1 (2026-12-22T01:57Z): stack seir-m3-project04-b3 -> ROLLBACK_COMPLETE
+Failed resource: BankService (AWS::ECS::Service) CREATE_FAILED
+Reason (verbatim): Invalid request provided: The values specified for serviceRegistries do not require a
+value for 'containerPort'. Remove the value and retry. Registry: arn:aws:servicediscovery:us-east-1:111122223333:service/srv-3bo3kbgfsbhk2sjx
+Cause: infra/b3.yaml Cloud Map services use DNS A records (lines 29, 36) but ECS ServiceRegistries passed
+ContainerName + ContainerPort (lines 236, 253), which ECS accepts only for SRV records. Lab template defect.
+Fix: ServiceRegistries -> {RegistryArn: ...} only (as in the working A4 template). Tests still 63 passed.
+Images were pushed successfully; 3 ECR repos locked with ProtectForFutureLabs deny-delete before redeploy.
+Redeploy: class7/20261221/p04-b3-redeploy-existing-images.sh (reuses pushed images by digest).

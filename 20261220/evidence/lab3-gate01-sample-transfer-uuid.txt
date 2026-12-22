@@ -1,0 +1,1 @@
+Sample synthetic transfer UUID (Lab 03 Gate 01 Step 4): f19fa4e6-7a7f-408d-a82f-8f3ec916e926 — $25.00 1001->1002, POSTED, replay returned replayed:true

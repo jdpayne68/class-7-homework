@@ -1,0 +1,128 @@
+{
+    "services": [
+        {
+            "serviceArn": "arn:aws:ecs:us-east-1:111122223333:service/seir-lab02-cobol-Cluster-iIVtM6hSEZk3/seir-lab02-cobol-Service-sBpZM53WqlSj",
+            "serviceName": "seir-lab02-cobol-Service-sBpZM53WqlSj",
+            "clusterArn": "arn:aws:ecs:us-east-1:111122223333:cluster/seir-lab02-cobol-Cluster-iIVtM6hSEZk3",
+            "loadBalancers": [
+                {
+                    "targetGroupArn": "arn:aws:elasticloadbalancing:us-east-1:111122223333:targetgroup/seir-l-Targe-VE0A5LN9G7WG/2c359a6e1f861063",
+                    "containerName": "cobol-api",
+                    "containerPort": 8080
+                }
+            ],
+            "serviceRegistries": [],
+            "status": "ACTIVE",
+            "desiredCount": 2,
+            "runningCount": 2,
+            "pendingCount": 0,
+            "launchType": "FARGATE",
+            "platformVersion": "LATEST",
+            "platformFamily": "Linux",
+            "taskDefinition": "arn:aws:ecs:us-east-1:111122223333:task-definition/seir-m3-lab02:1",
+            "deploymentConfiguration": {
+                "deploymentCircuitBreaker": {
+                    "enable": true,
+                    "rollback": true,
+                    "resetOnHealthyTask": true,
+                    "thresholdConfiguration": {
+                        "type": "BOUNDED_PERCENT",
+                        "value": 50
+                    }
+                },
+                "maximumPercent": 200,
+                "minimumHealthyPercent": 50,
+                "strategy": "ROLLING",
+                "bakeTimeInMinutes": 0
+            },
+            "deployments": [
+                {
+                    "id": "ecs-svc/5276295746602175910",
+                    "status": "PRIMARY",
+                    "taskDefinition": "arn:aws:ecs:us-east-1:111122223333:task-definition/seir-m3-lab02:1",
+                    "desiredCount": 2,
+                    "pendingCount": 0,
+                    "runningCount": 2,
+                    "failedTasks": 0,
+                    "createdAt": "2026-12-20T14:07:11.465000-06:00",
+                    "updatedAt": "2026-12-20T14:09:30.356000-06:00",
+                    "launchType": "FARGATE",
+                    "platformVersion": "1.4.0",
+                    "platformFamily": "Linux",
+                    "networkConfiguration": {
+                        "awsvpcConfiguration": {
+                            "subnets": [
+                                "subnet-0eaaf9f526b337b2d",
+                                "subnet-0c64251d44dd07e83"
+                            ],
+                            "securityGroups": [
+                                "sg-0409df48bd4e52d15"
+                            ],
+                            "assignPublicIp": "DISABLED"
+                        }
+                    },
+                    "rolloutState": "COMPLETED",
+                    "rolloutStateReason": "ECS deployment ecs-svc/5276295746602175910 completed."
+                }
+            ],
+            "roleArn": "arn:aws:iam::111122223333:role/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS",
+            "events": [
+                {
+                    "id": "4322f9bc-33d9-4872-aeb8-4854ef3e6d52",
+                    "createdAt": "2026-12-20T14:08:43.572000-06:00",
+                    "message": "(service seir-lab02-cobol-Service-sBpZM53WqlSj) has reached a steady state."
+                },
+                {
+                    "id": "afcec582-aab1-4344-90c6-d418bf36df93",
+                    "createdAt": "2026-12-20T14:08:43.571000-06:00",
+                    "message": "(service seir-lab02-cobol-Service-sBpZM53WqlSj) (deployment ecs-svc/5276295746602175910) deployment completed."
+                },
+                {
+                    "id": "f104e8d9-fb11-45a5-9fcb-7519e7411af9",
+                    "createdAt": "2026-12-20T14:08:24.039000-06:00",
+                    "message": "(service seir-lab02-cobol-Service-sBpZM53WqlSj) registered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:111122223333:targetgroup/seir-l-Targe-VE0A5LN9G7WG/2c359a6e1f861063)"
+                },
+                {
+                    "id": "f3d65ea7-b879-4e51-9ee8-b870083d2e88",
+                    "createdAt": "2026-12-20T14:07:42.016000-06:00",
+                    "message": "(service seir-lab02-cobol-Service-sBpZM53WqlSj) has started 2 tasks: (task bf4832511ad54a18837e923be52c06c6) (task e9357a44f28f4e7eaf22647434c3788e)."
+                }
+            ],
+            "createdAt": "2026-12-20T14:07:11.465000-06:00",
+            "currentServiceRevisions": [
+                {
+                    "arn": "arn:aws:ecs:us-east-1:111122223333:service-revision/seir-lab02-cobol-Cluster-iIVtM6hSEZk3/seir-lab02-cobol-Service-sBpZM53WqlSj/5276295746602175910",
+                    "requestedTaskCount": 2,
+                    "runningTaskCount": 2,
+                    "pendingTaskCount": 0
+                }
+            ],
+            "placementConstraints": [],
+            "placementStrategy": [],
+            "networkConfiguration": {
+                "awsvpcConfiguration": {
+                    "subnets": [
+                        "subnet-0eaaf9f526b337b2d",
+                        "subnet-0c64251d44dd07e83"
+                    ],
+                    "securityGroups": [
+                        "sg-0409df48bd4e52d15"
+                    ],
+                    "assignPublicIp": "DISABLED"
+                }
+            },
+            "healthCheckGracePeriodSeconds": 60,
+            "schedulingStrategy": "REPLICA",
+            "deploymentController": {
+                "type": "ECS"
+            },
+            "createdBy": "arn:aws:iam::111122223333:user/JPAdmin",
+            "enableECSManagedTags": false,
+            "propagateTags": "NONE",
+            "enableExecuteCommand": false,
+            "availabilityZoneRebalancing": "ENABLED",
+            "resourceManagementType": "CUSTOMER"
+        }
+    ],
+    "failures": []
+}

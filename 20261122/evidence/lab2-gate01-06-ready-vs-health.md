@@ -1,0 +1,3 @@
+# Lab 02 Gate 01 — Why the ALB must check /ready, not /health
+
+`/health` only proves the FastAPI web process is alive and answering HTTP. `/ready` proves the service can do its real job: it actually calls the compiled COBOL binary and only returns 200 if COBOL answers. In Step 7 the broken container (COBOL_BIN pointed at a missing file) returned `health=200` but `ready=503 {"detail":"COBOL backend unavailable"}`. If the Gate 02 Application Load Balancer health-checked `/health`, it would mark that task healthy and keep sending customers to it, and every financial request would fail. Health-checking `/ready` makes the ALB pull the broken task out of rotation, and lets ECS replace it, so traffic only reaches tasks that can really compute interest, loans and transfers.

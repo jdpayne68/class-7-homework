@@ -1,0 +1,54 @@
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Logs and local environment
+*.log
+crash.*
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Terraform local data
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+.terraform.tfstate.lock.info
+terraform.tfvars
+terraform.tfvars.json
+*.auto.tfvars
+*.auto.tfvars.json
+backend.hcl
+02-backend.tf
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Keep provider locks committed
+!.terraform.lock.hcl
+!**/.terraform.lock.hcl
+
+# Generated packages and layer dependencies
+*.zip
+**/build/*
+!**/build/.gitkeep
+**/layers/**/python/

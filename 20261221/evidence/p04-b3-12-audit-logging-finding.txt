@@ -1,0 +1,12 @@
+Gate B3 finding 3 (2026-12-21 ~8:30 PM CST): audit trail incomplete after a fully passing positive smoke (8/8)
+Read in full: gateway stream proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a, bank stream bank/bank-tls/421c23a820ff4f559fe1152722492b11.
+1) No mcp_auth_proxy audit line for any request (allowed or denied): denials 403/400/401 left no CloudWatch trace.
+2) Bank stream: 4 startup lines only, although the gateway logged 200 OK from https://bank.seir-b3.internal:8765.
+3) MCP-layer audit events present, but with new correlation IDs (f2422655..., 0a8dcc6f...) instead of the proxy's
+   X-Correlation-ID (0d04208e..., 983dd72e...).
+Cause of 1+2 (confirmed in code): b3/serve_proxy.py and b3/serve_bank_tls.py never call logging.basicConfig, so the
+'gate_b2' and 'seir.security.audit' loggers inherit WARNING and drop INFO audit events. A4's deployment/serve_*.py do call
+logging.basicConfig(level=logging.INFO). Fix: same 2 lines added to both B3 entry points (tests 63 passed);
+gateway + bank images rebuilt as tag b3-logfix.
+Cause of 3 (confirmed in code): proxy forwards x-correlation-id upstream, but gateway/server.py tools never read it and
+create a new ID. B4's gateway/server.py is identical. NOT fixed in B3: recorded as a known gap for B4.

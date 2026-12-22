@@ -1,0 +1,4 @@
+bucket=seir-m3-project04-d4-anchor-anchorbucket-fhrj0t54wnwl
+key=project04/p04-d4-SHA256SUMS-20261222T044602Z.txt
+version=glMqhCiteLI9gSIaPLeF2eCxytL9oDVO
+list_sha256=9d80ec108e91ea93fd5ba7e4e349725c979949a3b6597b6d9aee4491813183ec

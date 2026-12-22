@@ -1,0 +1,8 @@
+# Optional remote backend practice.
+#
+# Copy this file to 02-backend.tf only after creating the backend resources.
+# Do not hardcode credentials here.
+
+terraform {
+  backend "s3" {}
+}

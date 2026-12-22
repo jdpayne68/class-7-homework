@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "gate": "B4",
+  "generated_at": "2026-12-22T02:46:12.347863+00:00",
+  "result": "PASS",
+  "tests": 88,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "junit_sha256": "df05a3d345fc6beafff566349699a88fdfd3b8329707aa2fa79614b47409d998",
+  "source": "local_pytest_junit",
+  "notes": [
+    "Synthetic local mocks only; not evidence of AWS network isolation, live IdP, OPA CLI, TLS, or banking integration.",
+    "Review skipped tests. Require independent AWS and IdP attestations before completing Gate B4."
+  ]
+}

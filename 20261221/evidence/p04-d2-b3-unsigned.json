@@ -1,0 +1,383 @@
+{
+  "claims": {
+    "cloud_origin_proven": false,
+    "complete_log_delivery_proven": false,
+    "signature_verified_count": 0
+  },
+  "manifests": [],
+  "quarantine": [
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/4587cad2da7c41d3a4b960f2ff0f8504/40094637200208247275952571064077767239436667132886384640",
+      "raw_sha256": "97e15c12085b0bb96de668919bae7d03ceaea42ae6b2eaf097a8f2f570688189",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/4587cad2da7c41d3a4b960f2ff0f8504/40094637200208247275952571064077767239436667132886384641",
+      "raw_sha256": "4495a50beb3b8117198c8ccfbaa7b38d42885c12fb452d907b67bc138e61faf3",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/4587cad2da7c41d3a4b960f2ff0f8504/40094637200230548021151101687219302957709315494392365058",
+      "raw_sha256": "9e0b291cc914a6c0e7237fe2a701cfd078f62e2b258b2ae2162780ed3d828fc9",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/4587cad2da7c41d3a4b960f2ff0f8504/40094637200252848766349632310360838675981963855898345475",
+      "raw_sha256": "e52480cb6daeebf615faae856fd267f27b0af4199e45d452a199a9b9888cdf44",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/4587cad2da7c41d3a4b960f2ff0f8504/40094637215082844323372496699482091327293124257375322116",
+      "raw_sha256": "7233238b429d77bc9ef66660f14d4cb3ee478efaa52a5a994d068041a04b3ede",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/4587cad2da7c41d3a4b960f2ff0f8504/40094637215082844323372496699482091327293124257375322117",
+      "raw_sha256": "4495a50beb3b8117198c8ccfbaa7b38d42885c12fb452d907b67bc138e61faf3",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/4587cad2da7c41d3a4b960f2ff0f8504/40094637215082844323372496699482091327293124257375322118",
+      "raw_sha256": "517128837d8467f5b74e02a3ab9cfae6a29c2ad57563f172460f4d7169f46ee6",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/4587cad2da7c41d3a4b960f2ff0f8504/40094637215082844323372496699482091327293124257375322119",
+      "raw_sha256": "9e0b291cc914a6c0e7237fe2a701cfd078f62e2b258b2ae2162780ed3d828fc9",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/4587cad2da7c41d3a4b960f2ff0f8504/40094637215105145068571027322623627045565772618881302536",
+      "raw_sha256": "af256ccff7957ea3ae4a6efa7524ccd1e4d574397a8b9e24b41fddb06ab97c89",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/261c09435f0e446a8e9175a7007070a4/40094639338693606598649616091670751843897597012705476608",
+      "raw_sha256": "97e15c12085b0bb96de668919bae7d03ceaea42ae6b2eaf097a8f2f570688189",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/261c09435f0e446a8e9175a7007070a4/40094639338715907343848146714812287562170245374211457025",
+      "raw_sha256": "4495a50beb3b8117198c8ccfbaa7b38d42885c12fb452d907b67bc138e61faf3",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/261c09435f0e446a8e9175a7007070a4/40094639338738208089046677337953823280442893735717437442",
+      "raw_sha256": "9e0b291cc914a6c0e7237fe2a701cfd078f62e2b258b2ae2162780ed3d828fc9",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/261c09435f0e446a8e9175a7007070a4/40094639338760508834245207961095358998715542097223417859",
+      "raw_sha256": "e52480cb6daeebf615faae856fd267f27b0af4199e45d452a199a9b9888cdf44",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/261c09435f0e446a8e9175a7007070a4/40094639349665573236326682677306325234040590873647841284",
+      "raw_sha256": "7233238b429d77bc9ef66660f14d4cb3ee478efaa52a5a994d068041a04b3ede",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/261c09435f0e446a8e9175a7007070a4/40094639349665573236326682677306325234040590873647841285",
+      "raw_sha256": "4495a50beb3b8117198c8ccfbaa7b38d42885c12fb452d907b67bc138e61faf3",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/261c09435f0e446a8e9175a7007070a4/40094639349687873981525213300447860952313239235153821702",
+      "raw_sha256": "517128837d8467f5b74e02a3ab9cfae6a29c2ad57563f172460f4d7169f46ee6",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/261c09435f0e446a8e9175a7007070a4/40094639349687873981525213300447860952313239235153821703",
+      "raw_sha256": "9e0b291cc914a6c0e7237fe2a701cfd078f62e2b258b2ae2162780ed3d828fc9",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/261c09435f0e446a8e9175a7007070a4/40094639349710174726723743923589396670585887596659802120",
+      "raw_sha256": "af256ccff7957ea3ae4a6efa7524ccd1e4d574397a8b9e24b41fddb06ab97c89",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094640119866410157978814159207566922896884757210791936",
+      "raw_sha256": "97e15c12085b0bb96de668919bae7d03ceaea42ae6b2eaf097a8f2f570688189",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094640119866410157978814159207566922896884757210791937",
+      "raw_sha256": "4495a50beb3b8117198c8ccfbaa7b38d42885c12fb452d907b67bc138e61faf3",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094640119911011648375875405490638359442181480222752770",
+      "raw_sha256": "9e0b291cc914a6c0e7237fe2a701cfd078f62e2b258b2ae2162780ed3d828fc9",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094640119911011648375875405490638359442181480222752771",
+      "raw_sha256": "e52480cb6daeebf615faae856fd267f27b0af4199e45d452a199a9b9888cdf44",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094640131418196170817676946523068988128736017308647428",
+      "raw_sha256": "7233238b429d77bc9ef66660f14d4cb3ee478efaa52a5a994d068041a04b3ede",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094640131418196170817676946523068988128736017308647429",
+      "raw_sha256": "4495a50beb3b8117198c8ccfbaa7b38d42885c12fb452d907b67bc138e61faf3",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094640131440496916016207569664604706401384378814627846",
+      "raw_sha256": "517128837d8467f5b74e02a3ab9cfae6a29c2ad57563f172460f4d7169f46ee6",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094640131440496916016207569664604706401384378814627847",
+      "raw_sha256": "9e0b291cc914a6c0e7237fe2a701cfd078f62e2b258b2ae2162780ed3d828fc9",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094640131440496916016207569664604706401384378814627848",
+      "raw_sha256": "af256ccff7957ea3ae4a6efa7524ccd1e4d574397a8b9e24b41fddb06ab97c89",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094649866830813334559740538986817525951663057717690368",
+      "raw_sha256": "a6c318c181867de1b4a81a33dd7baea191de027a1185a71a9a8f483c84882042",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094649867209926002934761132392924736586685203319357441",
+      "raw_sha256": "b386f8d7c9258bd54aaf6a127a2883037106da9878324f21dac7cf746508a729",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094649871045654177082028312737068279482203382347988994",
+      "raw_sha256": "9482d03ca431a7441aafb0095b13556c99e97afa968232233d5d26fedd96ee10",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094649871067954922280558935878603997754851743853969411",
+      "raw_sha256": "5e835c35b030008bcb0e7f8db850971a44bea6c6355128dba57a6bc3d2400edd",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094649871090255667479089559020139716027500105359949828",
+      "raw_sha256": "48e0f6df70a9e72474dc70aae993ad49c7b111d82137a2049018f578e8a698a4",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094649873119623480545376264899890078838501002404167685",
+      "raw_sha256": "b01b9c33b47eb72b03bb07f5711b67d43ea3d4b8b6f8e7ded80e1d1d9b209eaa",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094649873141924225743906888041425797111149363910148102",
+      "raw_sha256": "4b37df11b5f9d7239adc9719442c286449e497447be9d680d63d190e22e1c9ec",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094649873164224970942437511182961515383797725416128519",
+      "raw_sha256": "ccc2cecb682956d39131516fb16c596cd9b057c040fb68de2c15621c368c2a17",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/e4f4d0ad3e64443da2a82dd34da89f83/40094658876621783228512388304810236507267925118492540928",
+      "raw_sha256": "97e15c12085b0bb96de668919bae7d03ceaea42ae6b2eaf097a8f2f570688189",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/e4f4d0ad3e64443da2a82dd34da89f83/40094658876644083973710918927951772225540573479998521345",
+      "raw_sha256": "4495a50beb3b8117198c8ccfbaa7b38d42885c12fb452d907b67bc138e61faf3",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/e4f4d0ad3e64443da2a82dd34da89f83/40094658876666384718909449551093307943813221841504501762",
+      "raw_sha256": "9e0b291cc914a6c0e7237fe2a701cfd078f62e2b258b2ae2162780ed3d828fc9",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/e4f4d0ad3e64443da2a82dd34da89f83/40094658876666384718909449551093307943813221841504501763",
+      "raw_sha256": "e52480cb6daeebf615faae856fd267f27b0af4199e45d452a199a9b9888cdf44",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/e4f4d0ad3e64443da2a82dd34da89f83/40094658886902426765035005573058202630958819772749512708",
+      "raw_sha256": "7233238b429d77bc9ef66660f14d4cb3ee478efaa52a5a994d068041a04b3ede",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/e4f4d0ad3e64443da2a82dd34da89f83/40094658886902426765035005573058202630958819772749512709",
+      "raw_sha256": "4495a50beb3b8117198c8ccfbaa7b38d42885c12fb452d907b67bc138e61faf3",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/e4f4d0ad3e64443da2a82dd34da89f83/40094658886924727510233536196199738349231468134255493126",
+      "raw_sha256": "517128837d8467f5b74e02a3ab9cfae6a29c2ad57563f172460f4d7169f46ee6",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/e4f4d0ad3e64443da2a82dd34da89f83/40094658886924727510233536196199738349231468134255493127",
+      "raw_sha256": "9e0b291cc914a6c0e7237fe2a701cfd078f62e2b258b2ae2162780ed3d828fc9",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/e4f4d0ad3e64443da2a82dd34da89f83/40094658886924727510233536196199738349231468134255493128",
+      "raw_sha256": "af256ccff7957ea3ae4a6efa7524ccd1e4d574397a8b9e24b41fddb06ab97c89",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094660743907780191878525293657454773051624299098931200",
+      "raw_sha256": "b716f670e9db0060b87564bc868e12110f24a197b55306b645f157813ffecfbd",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094660743974682427474117163082061927869569383616872449",
+      "raw_sha256": "b716f670e9db0060b87564bc868e12110f24a197b55306b645f157813ffecfbd",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094660746160155456930118230952562318589108811202953218",
+      "raw_sha256": "85799f3aef62a7eab6d9c137e0dee5f61c12c19498fadf36e0aa9df638193282",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094660746160155456930118230952562318589108811202953219",
+      "raw_sha256": "93f997eb46cdea38879fce540890f4af63c3fdc87bf70eca341efa07a2a89f89",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094660746182456202128648854094098036861757172708933636",
+      "raw_sha256": "1340caa8686d78701d41a4e96758742a58fbb0d8fa0a7642f3180e6cab850bd0",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094660746182456202128648854094098036861757172708933637",
+      "raw_sha256": "627fc8993c649f4e560e23dcfee7564ecb4b2aed4cf0e08800217bd4a507a06c",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094660746227057692525710100377169473407053895720894470",
+      "raw_sha256": "85799f3aef62a7eab6d9c137e0dee5f61c12c19498fadf36e0aa9df638193282",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094660746227057692525710100377169473407053895720894471",
+      "raw_sha256": "1340caa8686d78701d41a4e96758742a58fbb0d8fa0a7642f3180e6cab850bd0",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "seir-m3-project04-b3-GatewayLogs-DgBlACyoo21J/proxy/proxy-mcp/029a5c7116f94a1899df95f5e5bdbf1a/40094660746227057692525710100377169473407053895720894472",
+      "raw_sha256": "25fa93c83fe549ba87031f420a905528b7f2813a91840d0ba8926eafe452e0d8",
+      "reason": "ValidationError",
+      "source_verified": false
+    }
+  ],
+  "receipts": [],
+  "schema_version": "1.0"
+}

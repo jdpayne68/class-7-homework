@@ -1,0 +1,16 @@
+{
+  "keys": [
+    {
+      "key_id": "jwt.live-2026-12",
+      "source": "jwt",
+      "public_key_b64": "4Badg8gavbZ7z5faGTDtGRy4mj7292d6ML8LNht9b7s="
+    }
+  ],
+  "log_groups": [
+    {
+      "source": "jwt",
+      "log_group": "/aws/ecs/seir-d2/jwt",
+      "stream_prefix": "jwt/"
+    }
+  ]
+}

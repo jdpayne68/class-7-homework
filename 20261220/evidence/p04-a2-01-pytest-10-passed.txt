@@ -1,0 +1,13 @@
+# Project 04 Gate A2 - local test run (pasted from student Terminal, 2026-12-20)
+# mcp 2.4.0, Python 3.12.8, pytest 9.2.0. "Broken pipe" line was only `pip show | head` closing early (harmless).
+tests/test_backend.py::test_adapter_requires_token PASSED
+tests/test_backend.py::test_cursor_tamper_and_cross_account PASSED
+tests/test_backend.py::test_invalid_pagination_rejected_before_db PASSED
+tests/test_contracts.py::test_account_strict PASSED
+tests/test_contracts.py::test_history_bounds PASSED
+tests/test_contracts.py::test_extra_fields_rejected PASSED
+tests/test_contracts.py::test_amount_contract PASSED
+tests/test_gateway.py::test_account_read_adapter PASSED
+tests/test_gateway.py::test_gateway_has_no_transfer_route PASSED
+tests/test_gateway.py::test_non_tls_remote_endpoint_denied PASSED
+============================== 10 passed in 1.42s ==============================

@@ -1,0 +1,135 @@
+{
+  "claims": {
+    "cloud_origin_proven": false,
+    "complete_log_delivery_proven": false,
+    "signature_verified_count": 2
+  },
+  "manifests": [
+    {
+      "all_sources_verified": true,
+      "correlation_id": "7857fed9-9fca-4cb0-8d7c-f90b7916a34b",
+      "event_count": 2,
+      "final_sha256": "f8dbb477859c8d3198ed13584e22e97abcf5ba9f370ce71a20d04c0fcdb711de",
+      "first_sha256": "0cf9a01a9f9c9b353fbf913e56c6a503425dbac5c821f68874b139df46aab724",
+      "generated_at": "2026-12-22T04:29:25.078736Z",
+      "incident_id": "ad576728-8509-4ffd-97db-7e03e55ca495",
+      "records": [
+        {
+          "event": {
+            "actor_ref": "agent.ledger-observer",
+            "correlation_id": "7857fed9-9fca-4cb0-8d7c-f90b7916a34b",
+            "event_id": "3ee0a91d-cdda-40c2-819d-8a8438e80bd1",
+            "event_type": "token_verified",
+            "evidence_ref": "live/d2/jwt/001",
+            "incident_id": "ad576728-8509-4ffd-97db-7e03e55ca495",
+            "observed_at": "2026-12-22T04:29:17Z",
+            "outcome": "allow",
+            "resource_ref": "mcp.gateway",
+            "schema_version": "1.0",
+            "source": "jwt",
+            "source_verified": true,
+            "summary": "Synthetic token accepted with read scope"
+          },
+          "previous_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "record_sha256": "0cf9a01a9f9c9b353fbf913e56c6a503425dbac5c821f68874b139df46aab724",
+          "sequence": 1
+        },
+        {
+          "event": {
+            "actor_ref": "agent.ledger-observer",
+            "correlation_id": "7857fed9-9fca-4cb0-8d7c-f90b7916a34b",
+            "event_id": "a172f006-8470-4013-a918-08f5e5176781",
+            "event_type": "token_rejected",
+            "evidence_ref": "live/d2/jwt/002",
+            "incident_id": "ad576728-8509-4ffd-97db-7e03e55ca495",
+            "observed_at": "2026-12-22T04:29:18Z",
+            "outcome": "deny",
+            "resource_ref": "mcp.gateway",
+            "schema_version": "1.0",
+            "source": "jwt",
+            "source_verified": true,
+            "summary": "Synthetic token rejected wrong audience"
+          },
+          "previous_sha256": "0cf9a01a9f9c9b353fbf913e56c6a503425dbac5c821f68874b139df46aab724",
+          "record_sha256": "f8dbb477859c8d3198ed13584e22e97abcf5ba9f370ce71a20d04c0fcdb711de",
+          "sequence": 2
+        }
+      ],
+      "schema_version": "1.0",
+      "sources": [
+        "jwt"
+      ]
+    }
+  ],
+  "quarantine": [
+    {
+      "configured_source": "jwt",
+      "locator": "/aws/ecs/seir-d2/jwt/jwt/emitter-1797913756/40094816572528027208865205664491837237721346918664503298",
+      "raw_sha256": "8d65b38f4c8fd3aa39799e7f2e5a2ef84449774c9cab324b081febe2a0e7b580",
+      "reason": "ValueError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "/aws/ecs/seir-d2/jwt/jwt/emitter-1797913756/40094816572550327954063736287633372955993995280170483715",
+      "raw_sha256": "e4eb0a9fad07d65d9bbd6af597fba5163979855d4fcf0704d2ad4b7235764817",
+      "reason": "ValidationError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "/aws/ecs/seir-d2/jwt/jwt/emitter-1797913756/40094816572572628699262266910774908674266643641676464132",
+      "raw_sha256": "0fb65f6b535c99f3d5bc471bf129f9479eceedfd9af9888304da7a6908ee5cb0",
+      "reason": "ValueError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "/aws/ecs/seir-d2/jwt/jwt/emitter-1797913756/40094816572594929444460797533916444392539292003182444549",
+      "raw_sha256": "96dd1ee99b60d4711f819fb6d7d0604b09ba788dabefb72653c2e3082f7db1f1",
+      "reason": "ValueError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "/aws/ecs/seir-d2/jwt/jwt/emitter-1797913756/40094816572617230189659328157057980110811940364688424966",
+      "raw_sha256": "a58dbe3f8bc2d12f6e9df8d848bdbb70d87b1f98ccb1fe2ea363e2c774f46bad",
+      "reason": "ValueError",
+      "source_verified": false
+    },
+    {
+      "configured_source": "jwt",
+      "locator": "/aws/ecs/seir-d2/jwt/jwt/emitter-1797913756/40094816572639530934857858780199515829084588726194405383",
+      "raw_sha256": "338cd88397cb8ae4e960b1ecdc82c0cf127de7ddcc3aa9eeae772e1eafe3d141",
+      "reason": "ValueError",
+      "source_verified": false
+    }
+  ],
+  "receipts": [
+    {
+      "collected_at": "2026-12-22T04:29:25.076863Z",
+      "event_id": "3ee0a91d-cdda-40c2-819d-8a8438e80bd1",
+      "key_id": "jwt.live-2026-12",
+      "locator": "/aws/ecs/seir-d2/jwt/jwt/emitter-1797913756/40094816572483425718468144418208765801176050195652542464",
+      "origin_verified": true,
+      "payload_sha256": "090a466bc6e5861dfb22fa21f492c1f6e16123db258db02af6cdd56e103fb16a",
+      "receipt_version": "1.0",
+      "signature_verified": true,
+      "source": "jwt",
+      "transport": "cloudwatch_iam"
+    },
+    {
+      "collected_at": "2026-12-22T04:29:25.077300Z",
+      "event_id": "a172f006-8470-4013-a918-08f5e5176781",
+      "key_id": "jwt.live-2026-12",
+      "locator": "/aws/ecs/seir-d2/jwt/jwt/emitter-1797913756/40094816572505726463666675041350301519448698557158522881",
+      "origin_verified": true,
+      "payload_sha256": "ae2934fe86aad6e744bea74780db5a7779992ec729adb60641dd270e63dd1781",
+      "receipt_version": "1.0",
+      "signature_verified": true,
+      "source": "jwt",
+      "transport": "cloudwatch_iam"
+    }
+  ],
+  "schema_version": "1.0"
+}

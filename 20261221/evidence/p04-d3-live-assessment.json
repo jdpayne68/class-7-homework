@@ -1,0 +1,28 @@
+{
+  "status": "FAIL",
+  "incident_id": "ad576728-8509-4ffd-97db-7e03e55ca495",
+  "correlation_id": "7857fed9-9fca-4cb0-8d7c-f90b7916a34b",
+  "reasons": [
+    "nonempty quarantine: investigate before approval",
+    "missing required evidence sources",
+    "missing OPA denial",
+    "missing MCP block",
+    "missing specialist report",
+    "missing pending human review event",
+    "missing ECS observation event",
+    "missing phase account_access_denied",
+    "missing phase tool_call_blocked",
+    "missing phase specialist_report",
+    "missing phase awaiting_review",
+    "missing phase ecs_task_observed"
+  ],
+  "observed_sources": [
+    "jwt"
+  ],
+  "count": 2,
+  "evidence_manifest_sha256": "f8dbb477859c8d3198ed13584e22e97abcf5ba9f370ce71a20d04c0fcdb711de",
+  "signatures_reverified": true,
+  "idp_token_validation_proven": false,
+  "checkpoint_recovery_proven": false,
+  "network_bypass_closed_proven": false
+}

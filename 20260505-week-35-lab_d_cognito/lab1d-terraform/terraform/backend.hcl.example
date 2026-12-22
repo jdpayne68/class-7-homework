@@ -1,0 +1,11 @@
+# Supply this file with:
+# terraform init -backend-config=backend.hcl
+#
+# Copy to backend.hcl and replace the example values.
+# backend.hcl is ignored by Git.
+
+bucket       = "REPLACE-WITH-YOUR-UNIQUE-TERRAFORM-STATE-BUCKET"
+key          = "class7/lab-d/terraform.tfstate"
+region       = "us-east-1"
+encrypt      = true
+use_lockfile = true

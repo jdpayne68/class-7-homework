@@ -1,0 +1,4 @@
+Using an approximate input token count for model 'us.anthropic.claude-haiku-4-5-20251001-v1:0': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'us.anthropic.claude-haiku-4-5-20251001-v1:0': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'us.anthropic.claude-haiku-4-5-20251001-v1:0': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'us.anthropic.claude-haiku-4-5-20251001-v1:0': assuming one token per four characters because a native token count is unavailable.
