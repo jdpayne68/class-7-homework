@@ -10,8 +10,8 @@
 
 | Check | Result | Evidence |
 |---|---|---|
-| Test suite | 10 passed, 0 failed, 0 skipped | `p04-a2-01-pytest-10-passed.png`, `p04-a2-01-pytest-10-passed.txt` |
-| MCP tool list (real MCP client against the local gateway) | Exactly 2 tools: `get_account_summary`, `get_transaction_history`. Write/SQL-style tools: none | `p04-a2-02-mcp-client-2-tools-only.png` |
+| Test suite | 10 passed, 0 failed, 0 skipped | [`p04-a2-01-pytest-10-passed.png`](p04-a2-01-pytest-10-passed.png), [`p04-a2-01-pytest-10-passed.txt`](p04-a2-01-pytest-10-passed.txt) |
+| MCP tool list (real MCP client against the local gateway) | Exactly 2 tools: `get_account_summary`, `get_transaction_history`. Write/SQL-style tools: none | [`p04-a2-02-mcp-client-2-tools-only.png`](p04-a2-02-mcp-client-2-tools-only.png) |
 
 ## Definition of Done
 

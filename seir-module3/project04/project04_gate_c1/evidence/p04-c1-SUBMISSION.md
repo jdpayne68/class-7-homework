@@ -2,7 +2,7 @@
 
 **Student:** Jacques Payne
 **Date:** 2026-12-21
-**Inputs reviewed:** `project04_gate_c1/README.md`, `architecture.md`, `directory.md`; live results from Gates B3/B4 (2026-12-21).
+**Inputs reviewed:** [`project04_gate_c1/README.md`](../README.md), [`architecture.md`](../code/architecture.md), [`directory.md`](../code/directory.md); live results from Gates B3/B4 (2026-12-21).
 **Scope:** design only. Nothing deployed, no AWS cost, no CrewAI or LangGraph code run.
 
 ---

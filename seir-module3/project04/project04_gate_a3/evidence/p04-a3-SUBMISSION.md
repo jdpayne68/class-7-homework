@@ -10,7 +10,7 @@
 
 | Check | Result | Evidence |
 |---|---|---|
-| Test suite | 17 passed, 0 failed, 0 skipped (the two adapter tests that need `psycopg` ran, not skipped) | `p04-a3-01-pytest-17-passed-2-tools.png` |
+| Test suite | 17 passed, 0 failed, 0 skipped (the two adapter tests that need `psycopg` ran, not skipped) | [`p04-a3-01-pytest-17-passed-2-tools.png`](p04-a3-01-pytest-17-passed-2-tools.png) |
 | MCP tool list | Still exactly 2 tools: `get_account_summary`, `get_transaction_history`. Write/SQL-style tools: none | same screenshot |
 
 ## Definition of Done
@@ -24,7 +24,7 @@
 | 5 | Invalid tool inputs fail before HTTP calls | PASS | `test_input_denied_without_backend_call`: the string id `"1001"` fails with `INVALID_INPUT` and the test fails if the backend is called at all |
 | 6 | Audit logs contain no tokens, raw account data, SQL or URL query strings | PASS | `test_audit_correlation_and_no_token_leak`: neither the service token nor the balance `500.00` appears in the captured logs. Seen again live in Gate A4: gateway and bank records held only ids, outcome, status and timing (A4 acceptance item 8). |
 | 7 | SELECT-only bank role and no financial write MCP tool are verified | PASS (tools here; DB role in Gate A4) | The tool list shows no write tool. The SELECT-only role was verified against real RDS in A4 (`READ_ROLE_LEAST_PRIVILEGE_OK`, A4 acceptance item 6). |
-| 8 | Instructor records results of full integration tests and any deviations | For the instructor | Full integration ran in Gate A4; results are in `p04-a4-SUBMISSION.md` |
+| 8 | Instructor records results of full integration tests and any deviations | For the instructor | Full integration ran in Gate A4; results are in [`p04-a4-SUBMISSION.md`](../../project04_gate_a4/evidence/p04-a4-SUBMISSION.md) |
 
 ## Notes
 

@@ -72,7 +72,7 @@ Most controls were **measured live in AWS** in earlier gates (B3, B4, C4, D2, D3
 | D4-07 Segmentation and TLS | EXTERNAL_REVIEW_REQUIRED | B4 NET/TLS, C4 SG isolation |
 | D4-08 Ledger integrity | **LIVE_EVIDENCE_MISSING** | No before/after ledger digest taken |
 
-The mappings in `frameworks/control_matrix.json` are illustrative: NIST CSF 2.0, SP 800-53 Rev 5, CIS v8.1, OWASP LLM Top 10 **2025**. In that edition LLM06 is Excessive Agency. They are not conformity claims.
+The mappings in [`frameworks/control_matrix.json`](../code/frameworks/control_matrix.json) are illustrative: NIST CSF 2.0, SP 800-53 Rev 5, CIS v8.1, OWASP LLM Top 10 **2025**. In that edition LLM06 is Excessive Agency. They are not conformity claims.
 
 ## Lab defects found (selected; full lists in each gate's submission)
 
@@ -103,7 +103,7 @@ The mappings in `frameworks/control_matrix.json` are illustrative: NIST CSF 2.0,
 
 1. Add D2 signing emitters to the B3 proxy, OPA wrapper and MCP gateway, and to the C2/C4 tasks. Use managed keys and propagate one incident ID and one correlation ID (fixes F6).
 2. Bind reviewer approval to an Entra principal.
-3. Move the Object Lock anchor (done same-account, 1 day; `p04-d4-anchor-receipt.txt`) to a separate audit account with longer retention.
+3. Move the Object Lock anchor (done same-account, 1 day; [`p04-d4-anchor-receipt.txt`](p04-d4-anchor-receipt.txt)) to a separate audit account with longer retention.
 4. Take a before/after ledger row digest around a live deny/allow run.
 5. Rotate the B3 certificates before 2026-12-28, or tear down per Theo's direction: stacks only, keep ECR.
 
@@ -120,12 +120,12 @@ The mappings in `frameworks/control_matrix.json` are illustrative: NIST CSF 2.0,
 
 | File | SHA-256 |
 |---|---|
-| p04-d4-assessment-with-artifacts.json | f31f557024250c9f |
-| p04-d4-assessment-synthetic.json | e11804c37a57d7c1 |
-| p04-d4-d3-offline-report.json (the report assessed) | 2b6f54e35fdf42ed |
-| p04-d3-live-assessment.json | da32d27c5b11273b |
-| p04-d2-live.json | 2c49dd7bb46b57f9 |
-| p04-d4-SHA256SUMS.txt (all 67 files, anchored in S3 Object Lock) | 9d80ec108e91ea93 |
+| [p04-d4-assessment-with-artifacts.json](p04-d4-assessment-with-artifacts.json) | f31f557024250c9f |
+| [p04-d4-assessment-synthetic.json](p04-d4-assessment-synthetic.json) | e11804c37a57d7c1 |
+| [p04-d4-d3-offline-report.json](p04-d4-d3-offline-report.json) (the report assessed) | 2b6f54e35fdf42ed |
+| [p04-d3-live-assessment.json](../../project04_gate_d3/evidence/p04-d3-live-assessment.json) | da32d27c5b11273b |
+| [p04-d2-live.json](../../project04_gate_d2/evidence/p04-d2-live.json) | 2c49dd7bb46b57f9 |
+| [p04-d4-SHA256SUMS.txt](p04-d4-SHA256SUMS.txt) (all 67 files, anchored in S3 Object Lock) | 9d80ec108e91ea93 |
 
 ## Reviewer signoff
 

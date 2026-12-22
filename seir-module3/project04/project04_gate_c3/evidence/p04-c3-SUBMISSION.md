@@ -7,7 +7,7 @@
 ## Results
 
 - `pytest -q`: **39 passed**, 0 skipped (LangGraph installed, so the integration test really ran). 32 from the lab (including the C2 copy) + 4 C2 tests carried over from my C2 fixes + 3 C3 hardening tests.
-- CLI walkthrough `class7/20261221/p04-c3-walkthrough.sh`, each step a separate Python process reading the same SQLite checkpoint: screenshot `p04-c3-01-pytest-39-cli-walkthrough.png`.
+- CLI walkthrough [`p04-c3-walkthrough.sh`](../p04-c3-walkthrough.sh), each step a separate Python process reading the same SQLite checkpoint: screenshot [`p04-c3-01-pytest-39-cli-walkthrough.png`](p04-c3-01-pytest-39-cli-walkthrough.png).
 
 | Step | Result |
 |---|---|
@@ -31,7 +31,7 @@
 | 3 | HIGH/CRITICAL pause at `human_review`; invalid decision data rejected | Step 1; `test_bad_decision_rejected` (5 cases). An invalid decision now re-prompts instead of locking the case (H4). |
 | 4 | Resume ends COMPLETED or REJECTED; duplicate starts and terminal resumes blocked | Steps 4 to 7 |
 | 5 | No agent tools with ledger writes or remediation; `actions_executed` empty | every step; C2 contract `max_length=0`, re-checked at the boundary |
-| 6 | `run_specialists()` only in the bounded `analyze` node; output matched to incident/evidence IDs | `graph.py` `analyze` calls `validate_report_against_event` |
+| 6 | `run_specialists()` only in the bounded `analyze` node; output matched to incident/evidence IDs | [`graph.py`](../code/workflows/graph.py) `analyze` calls `validate_report_against_event` |
 | 7 | Operator identity is a classroom string only | Yes: `--reviewer instructor` is not authenticated. C4 must bind it to a real OIDC identity (e.g. the Entra user from B3) and a policy decision. |
 
 ## Hardening I added
@@ -46,7 +46,7 @@ Probes against the C3 graph itself:
 | H5 | Invoke the graph again on a COMPLETED thread (bypassing the CLI) | **Re-analyzed and reopened** as `AWAITING_REVIEW` | `validate_event` refuses a thread that already has a report or decision | `test_graph_refuses_restart_of_existing_case` |
 | H6 | HIGH evidence, but the specialist report rates everything LOW | **Auto-COMPLETED with no human review.** The deterministic engine cannot do this, but a CrewAI model can (C2 showed models mis-rate severity). | `route_review` sends any case with HIGH/CRITICAL input evidence to a human, whatever the report says | `test_high_evidence_needs_human_even_if_model_says_low` |
 
-Each test was confirmed to fail on the original `graph.py` (3 failed) and pass with the fix.
+Each test was confirmed to fail on the original [`graph.py`](../code/workflows/graph.py) (3 failed) and pass with the fix.
 
 ## Who owns state
 

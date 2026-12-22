@@ -2,8 +2,8 @@
 
 **Reviewer:** Jacques Payne
 **Date:** 2026-12-20
-**Document reviewed:** `module3/project04/project04_gate_b1/architecture.md` (section 8, Gate B1 definition of done)
-**Method:** each definition-of-done item checked against the B1 text, against the live A4 deployment it builds on (`p04-a4-SUBMISSION.md`), and against what the B2 and B3 lab folders implement.
+**Document reviewed:** [`module3/project04/project04_gate_b1/architecture.md`](../code/architecture.md) (section 8, Gate B1 definition of done)
+**Method:** each definition-of-done item checked against the B1 text, against the live A4 deployment it builds on ([`p04-a4-SUBMISSION.md`](../../project04_gate_a4/evidence/p04-a4-SUBMISSION.md)), and against what the B2 and B3 lab folders implement.
 
 ## Verdict
 
@@ -41,5 +41,5 @@ Candidates to raise with Theo: Amazon Cognito (custom access-token claims need a
 
 ## Evidence cross-reference
 
-- A4 baseline and its known gaps: `p04-a4-SUBMISSION.md`, `p04-a1-REVIEW-NOTE.md`
+- A4 baseline and its known gaps: [`p04-a4-SUBMISSION.md`](../../project04_gate_a4/evidence/p04-a4-SUBMISSION.md), [`p04-a1-REVIEW-NOTE.md`](../../project04_gate_a1/evidence/p04-a1-REVIEW-NOTE.md)
 - B2 test inventory: `project04_gate_b2/tests/test_b2.py`, `project04_gate_b2/policies/banking.rego`, `banking_test.rego`

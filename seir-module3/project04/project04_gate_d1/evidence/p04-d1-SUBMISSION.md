@@ -6,7 +6,7 @@ Student: Jacques Payne  Date: 2026-12-21  Scope: offline, synthetic fixture only
 
 | Item | Result | Evidence |
 |---|---|---|
-| Tests and CLI validation pass | PASS. 38 passed (29 lab + 9 mine); `build` then `verify` prints INTEGRITY OK, exit 0 | p04-d1-01-walkthrough.png, steps 1, 2, 9 |
+| Tests and CLI validation pass | PASS. 38 passed (29 lab + 9 mine); `build` then `verify` prints INTEGRITY OK, exit 0 | [p04-d1-01-walkthrough.png](p04-d1-01-walkthrough.png), steps 1, 2, 9 |
 | Six-source timeline and correlation ID explained | PASS. See section 4 | step 3 |
 | Tamper tests fail verification | PASS. OPA deny flipped to allow after hashing: INTEGRITY FAILURE, exit 2. AWS record deleted with event_count "fixed": INTEGRITY FAILURE | steps 4, 5 |
 | At least one adversarially modified source/record rejected | PASS. A line claiming `source_verified=true` is refused, and no manifest is written. A smuggled `admin_override` field is refused (extra=forbid) | steps 6, 7 |
@@ -67,7 +67,7 @@ This matches what I measured live in B3/B4: test JWT-03 and the OPA tests denied
 | AWS control-plane events | CloudTrail (RunTask, GetSecretValue by the execution role) | D2/D3 |
 | Anchored digest and signature | Not built yet: S3 Object Lock + KMS sign | D4 |
 
-D2 must not invent a correlation ID where a source lacks one. Those joins should be documented as unverified (per architecture.md).
+D2 must not invent a correlation ID where a source lacks one. Those joins should be documented as unverified (per [architecture.md](../code/architecture.md)).
 
 ## Changes I made to the lab code
 
@@ -75,7 +75,7 @@ My adversarial probes found 8 gaps. I fixed the ones the verifier should own, an
 
 | ID | Gap found | Change |
 |---|---|---|
-| P2 | An input line could assert `source_verified=true`. architecture.md says untrusted values must not set it | `decode_line` refuses it; `verify` rejects any manifest claiming it |
+| P2 | An input line could assert `source_verified=true`. [architecture.md](../code/architecture.md) says untrusted values must not set it | `decode_line` refuses it; `verify` rejects any manifest claiming it |
 | P4 | `verify` accepted a chain rebuilt in reverse time order | `verify` enforces UTC time + event_id ordering |
 | P5 | `verify` accepted duplicate event IDs | `verify` enforces uniqueness |
 | P6 | `verify` accepted an unredacted `password=` summary in a hand-built manifest | `verify` requires `redact(summary) == summary` |
@@ -86,4 +86,4 @@ My adversarial probes found 8 gaps. I fixed the ones the verifier should own, an
 
 Still not covered: prose such as "balance is 900000 cents" or `pwd=` is not redacted. The README is right that redaction is best-effort and not DLP. The real control is not putting such data into evidence at all.
 
-Files: `evidence/contracts.py`, `evidence/pipeline.py`, `tests/test_student_hardening.py`. Walkthrough: `20261221/p04-d1-walkthrough.sh`.
+Files: [`evidence/contracts.py`](../code/evidence/contracts.py), [`evidence/pipeline.py`](../code/evidence/pipeline.py), [`tests/test_student_hardening.py`](../code/tests/test_student_hardening.py). Walkthrough: [`p04-d1-walkthrough.sh`](../p04-d1-walkthrough.sh).

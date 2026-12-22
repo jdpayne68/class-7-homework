@@ -7,7 +7,7 @@
 - Incidents: CrewAI specialists on Bedrock → LangGraph human-review workflow on a **separate** checkpoint RDS.
 - Evidence: signed events → read-only CloudWatch collector → SHA-256 chain.
 
-**1:30–2:30 — The attack, live evidence** (screenshot p04-b4-02 live matrix):
+**1:30–2:30 — The attack, live evidence** (screenshot [p04-b4-02](../../project04_gate_b4/evidence/p04-b4-02-live-matrix-21-ok-1.png) ([2](../../project04_gate_b4/evidence/p04-b4-02-live-matrix-21-ok-2.png)) live matrix):
 - "My test agent has a **valid** Entra token, but it is entitled only to its own account. It asks for account 9999. Authentication passes, OPA denies with a reason code, and the bank adapter logs nothing for that request."
 - "With OPA stopped, it fails closed."
 - Then run the D3 offline scenario: "Here's the same story as a signed, hash-chained evidence trail."

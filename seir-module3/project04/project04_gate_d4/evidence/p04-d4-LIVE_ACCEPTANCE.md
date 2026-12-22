@@ -7,7 +7,7 @@
 
 | Required proof | Status | Observation preserved |
 |---|---|---|
-| B3 IdP auth | OBSERVED | Entra v2 issuer `login.microsoftonline.com/<tenant>/v2.0`, audience = API app ID, JWKS from Entra. Accept/deny trace: B4 JWT-01..05 (p04-b4-SECURITY-REPORT.md) |
+| B3 IdP auth | OBSERVED | Entra v2 issuer `login.microsoftonline.com/<tenant>/v2.0`, audience = API app ID, JWKS from Entra. Accept/deny trace: B4 JWT-01..05 ([p04-b4-SECURITY-REPORT.md](../../project04_gate_b4/evidence/p04-b4-SECURITY-REPORT.md)) |
 | OPA and MCP denial | OBSERVED | B4 OPA-01/03 deny, OK-01 allow. 11 proxy deny audit lines with reason codes; only 1 bank event (the allowed call) |
 | MCP original path retired | OBSERVED | A4 McpService desired 0 / running 0 (read 2026-12-21); B3 `retire_legacy_a4.sh` + verify passed; GatewaySG ingress only from ClientSG |
 | Source instrumentation | **BLOCKER** | Only a classroom jwt emitter (D2), with a key held in memory and discarded. No signing in the B3, OPA, MCP, CrewAI or LangGraph services; no rotation policy |
@@ -22,6 +22,6 @@
 
 ## Signoff
 
-The student does not sign as reviewer. The instructor signs only after reviewing the artifacts listed in `p04-d4-CAPSTONE_REPORT.md`.
+The student does not sign as reviewer. The instructor signs only after reviewing the artifacts listed in [`p04-d4-CAPSTONE_REPORT.md`](p04-d4-CAPSTONE_REPORT.md).
 
 The BLOCKER (service source signing) means the end-to-end provenance claim stays unproven. **No replacement logs were manufactured.**

@@ -6,19 +6,19 @@ Date: 2026-12-20, run locally with Docker Compose on Apple Silicon (no AWS resou
 
 | Acceptance item | Result | Evidence |
 |---|---|---|
-| `docker compose ps` shows healthy DB and running API | db `Up (healthy)`, api `Up` on 127.0.0.1:8080; Postgres 5432 not published to host | `lab3-gate01-02-compose-up-healthy.png` |
-| Prior Lab 02 `/ready`, `/v1/interest` still work through real COBOL | `/ready` 200; `verify.sh` PASS includes COBOL interest | `lab3-gate01-03-…png`, `lab3-gate01-05-…png` |
-| Accounts 1001 and 1002 return synthetic balances | 1000.00 / 500.00 | `lab3-gate01-03-api-health-and-balances.png` |
-| A successful $25 transfer changes balances exactly once | POSTED, then 975.00 / 525.00 | `lab3-gate01-04-transfer-and-replay.png` |
-| Replaying a UUID does not change balances | replay returned `"replayed":true`, balances unchanged | `lab3-gate01-04-transfer-and-replay.png` |
-| Reusing UUID with changed payload returns 409 | 409 `idempotency key reused for different transfer` | `lab3-gate01-07-negative-tests-409-422-404.png` |
+| `docker compose ps` shows healthy DB and running API | db `Up (healthy)`, api `Up` on 127.0.0.1:8080; Postgres 5432 not published to host | [`lab3-gate01-02-compose-up-healthy.png`](lab3-gate01-02-compose-up-healthy.png) |
+| Prior Lab 02 `/ready`, `/v1/interest` still work through real COBOL | `/ready` 200; [`verify.sh`](../code/scripts/verify.sh) PASS includes COBOL interest | `lab3-gate01-03-…png`, `lab3-gate01-05-…png` |
+| Accounts 1001 and 1002 return synthetic balances | 1000.00 / 500.00 | [`lab3-gate01-03-api-health-and-balances.png`](lab3-gate01-03-api-health-and-balances.png) |
+| A successful $25 transfer changes balances exactly once | POSTED, then 975.00 / 525.00 | [`lab3-gate01-04-transfer-and-replay.png`](lab3-gate01-04-transfer-and-replay.png) |
+| Replaying a UUID does not change balances | replay returned `"replayed":true`, balances unchanged | [`lab3-gate01-04-transfer-and-replay.png`](lab3-gate01-04-transfer-and-replay.png) |
+| Reusing UUID with changed payload returns 409 | 409 `idempotency key reused for different transfer` | [`lab3-gate01-07-negative-tests-409-422-404.png`](lab3-gate01-07-negative-tests-409-422-404.png) |
 | Insufficient funds returns 409 with no partial posting | 409 `insufficient funds`, balances unchanged 973.75 / 526.25 | `lab3-gate01-07-…png` |
-| Each posted transfer has 2 ledger entries summing to 0 | both transfers: rows=2, net=0 | `lab3-gate01-05-verify-pass-and-ledger-sql.png` |
-| API restart preserves balances | after `restart api`, 1001 still 973.75 | `lab3-gate01-06-api-restart-persistence.png` |
-| Database unavailable changes `/db/ready` to 503 | db stopped: /health 200, /ready 200, /db/ready 503; restarted: all 200 | `lab3-gate01-08-db-stop-503-and-recovery.png` |
-| Volume deleted when lab is complete | `seir-m3-lab03_pgdata` Removed | `lab3-gate01-09-cleanup-volume-removed.png` |
+| Each posted transfer has 2 ledger entries summing to 0 | both transfers: rows=2, net=0 | [`lab3-gate01-05-verify-pass-and-ledger-sql.png`](lab3-gate01-05-verify-pass-and-ledger-sql.png) |
+| API restart preserves balances | after `restart api`, 1001 still 973.75 | [`lab3-gate01-06-api-restart-persistence.png`](lab3-gate01-06-api-restart-persistence.png) |
+| Database unavailable changes `/db/ready` to 503 | db stopped: /health 200, /ready 200, /db/ready 503; restarted: all 200 | [`lab3-gate01-08-db-stop-503-and-recovery.png`](lab3-gate01-08-db-stop-503-and-recovery.png) |
+| Volume deleted when lab is complete | `seir-m3-lab03_pgdata` Removed | [`lab3-gate01-09-cleanup-volume-removed.png`](lab3-gate01-09-cleanup-volume-removed.png) |
 
-Also: invalid amounts `1.001`, `-5.00`, `1e2`, `0.00` → 422 each; account 9999 → 404 (`lab3-gate01-07`).
+Also: invalid amounts `1.001`, `-5.00`, `1e2`, `0.00` → 422 each; account 9999 → 404 ([`lab3-gate01-07`](lab3-gate01-07-negative-tests-409-422-404.png)).
 
 ## Sample synthetic transaction UUID
 

@@ -6,10 +6,10 @@ Student: Jacques Payne  Date: 2026-12-21  Account: 111122223333, us-east-1
 
 | Item | Result | Evidence |
 |---|---|---|
-| 46 Python tests pass, including D1 regressions | PASS. 46 lab tests plus 13 of mine = **59 passed** | p04-d2-01-live-collect-iam-scope.png |
+| 46 Python tests pass, including D1 regressions | PASS. 46 lab tests plus 13 of mine = **59 passed** | [p04-d2-01-live-collect-iam-scope.png](p04-d2-01-live-collect-iam-scope.png) |
 | Explain why IAM-signed CloudWatch reads do not authenticate log messages | PASS. See section 1 | |
-| Corruption, unknown keys, source spoofing, duplicate IDs and unsigned B3 logs never become source-verified | PASS, **live in CloudWatch**: 6 of 8 adversarial lines quarantined, and all **53 real unsigned B3 proxy lines** quarantined (0 verified) | screenshot, steps 5 and 6; p04-d2-live.json, p04-d2-b3-unsigned.json |
-| Independently managed public-key enrollment + one real signed emitter | PASS (classroom scope). The emitter signs with an Ed25519 key that exists only in memory and writes to CloudWatch through a write-only role. Only the public key is enrolled, in `20261221/d2-config/operator-trust.json` (outside Git) | step 2 |
+| Corruption, unknown keys, source spoofing, duplicate IDs and unsigned B3 logs never become source-verified | PASS, **live in CloudWatch**: 6 of 8 adversarial lines quarantined, and all **53 real unsigned B3 proxy lines** quarantined (0 verified) | screenshot, steps 5 and 6; [p04-d2-live.json](p04-d2-live.json), [p04-d2-b3-unsigned.json](p04-d2-b3-unsigned.json) |
+| Independently managed public-key enrollment + one real signed emitter | PASS (classroom scope). The emitter signs with an Ed25519 key that exists only in memory and writes to CloudWatch through a write-only role. Only the public key is enrolled, in [`operator-trust.json`](../d2-config/operator-trust.json) (outside Git) | step 2 |
 | Collector IAM read-only scope + log group allowlist | PASS. Collector role: `logs:FilterLogEvents` on 2 groups only. Live AccessDenied for put-log-events, filter on the C4 group, describe-log-groups, s3 ls, delete-log-group | step 7 |
 | Real IdP/OIDC/MCP/OPA end-to-end incident through signed logs | **PENDING.** The B3 emitters do not sign envelopes yet; that needs service instrumentation (D3) | |
 | D1 manifest digests, receipt counts, completeness, retention | PARTIAL. Manifest re-verified offline (`verify=True`, final `f8dbb477…`); 2 receipts for 2 verified events; group retention 7 days. `complete_log_delivery_proven=false` and `cloud_origin_proven=false` stay false, correctly | |
@@ -27,7 +27,7 @@ The live run shows the difference:
 
 ## 2. Live run (2026-12-21, stack `seir-m3-project04-d2`)
 
-**Setup.** I deployed `infra/p04-d2-collector.yaml`:
+**Setup.** I deployed [`infra/p04-d2-collector.yaml`](../infra/p04-d2-collector.yaml):
 - log group `/aws/ecs/seir-d2/jwt` (7-day retention)
 - **EmitterRole:** `CreateLogStream` and `PutLogEvents` on that group only
 - **CollectorRole:** `FilterLogEvents` on that group and the B3 gateway group only
@@ -81,5 +81,5 @@ All 10 new behavior tests failed on the original code. The 3 that pass either wa
 ## Resources and cost
 
 - Stack `seir-m3-project04-d2`: 1 log group (7-day retention) and 2 IAM roles, about $0.
-- Files: `20261221/infra/p04-d2-collector.yaml`, `20261221/p04-d2-live.sh`, `20261221/tools/p04_d2_emit.py`, `20261221/tools/p04_d2_summary.py`, and `20261221/d2-config/`, which holds public keys only and is not committed.
-- Lab code changed: `evidence/{contracts,pipeline,provenance}.py`, `collectors/{ingest,cli}.py`. Added tests: `tests/test_d1_student_hardening.py`, `tests/test_d2_student_hardening.py`.
+- Files: [`p04-d2-collector.yaml`](../infra/p04-d2-collector.yaml), [`p04-d2-live.sh`](../p04-d2-live.sh), [`p04_d2_emit.py`](../tools/p04_d2_emit.py), [`p04_d2_summary.py`](../tools/p04_d2_summary.py), and `20261221/d2-config/`, which holds public keys only and is not committed.
+- Lab code changed: `evidence/{contracts,pipeline,provenance}.py`, `collectors/{ingest,cli}.py`. Added tests: [`tests/test_d1_student_hardening.py`](../code/tests/test_d1_student_hardening.py), [`tests/test_d2_student_hardening.py`](../code/tests/test_d2_student_hardening.py).

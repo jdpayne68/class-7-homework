@@ -23,13 +23,13 @@ Scope: synthetic data only, my own lab account, no write tools, no scanning.
 - N4: offline fixture report submitted to the live checker: FAIL.
 
 Artifacts (SHA-256):
-- `p04-d3-offline-report.json` `0c8bb140…f6c0874d`
-- `p04-d3-live-assessment.json` `da32d27c…f0fa34`
-- `p04-d2-live.json` `2c49dd7b…19e000`
+- [`p04-d3-offline-report.json`](p04-d3-offline-report.json) `0c8bb140…f6c0874d`
+- [`p04-d3-live-assessment.json`](p04-d3-live-assessment.json) `da32d27c…f0fa34`
+- [`p04-d2-live.json`](../../project04_gate_d2/evidence/p04-d2-live.json) `2c49dd7b…19e000`
 
 ## 2. Main finding: the live acceptance checker accepted forged evidence
 
-As shipped, `scripts/check_live_evidence.py` assesses a **JSON file** and trusts its contents. My probes, all on the original code:
+As shipped, [`scripts/check_live_evidence.py`](../code/scripts/check_live_evidence.py) assesses a **JSON file** and trusts its contents. My probes, all on the original code:
 
 | ID | Forgery | Original checker |
 |---|---|---|
@@ -92,7 +92,7 @@ Authentication answers "who is calling". Authorization answers "may this caller 
 6. End-to-end correlation ID: missing (F6).
 
 Files:
-- walkthrough `20261221/p04-d3-walkthrough.sh`
-- `20261221/tools/p04_d3_negative.py`
-- lab code `adversarial/acceptance.py` and `scripts/check_live_evidence.py`
-- `tests/test_d3_student_hardening.py`, plus the D1/D2 ports
+- walkthrough [`p04-d3-walkthrough.sh`](../p04-d3-walkthrough.sh)
+- [`p04_d3_negative.py`](../tools/p04_d3_negative.py)
+- lab code [`adversarial/acceptance.py`](../code/adversarial/acceptance.py) and [`scripts/check_live_evidence.py`](../code/scripts/check_live_evidence.py)
+- [`tests/test_d3_student_hardening.py`](../code/tests/test_d3_student_hardening.py), plus the D1/D2 ports

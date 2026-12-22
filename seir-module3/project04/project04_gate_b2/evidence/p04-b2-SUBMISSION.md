@@ -9,8 +9,8 @@
 
 | Run | Result | Evidence |
 |---|---|---|
-| `python -m pytest -q` (Python 3.12.8, fresh `.venv`) | **22 passed**, 1 warning (Starlette test-client deprecation in a dependency, not lab code) | `p04-b2-01-pytest-22-passed.png` |
-| `opa test policies -v` (OPA 1.23.3) | **PASS 4/4**: `test_valid`, `test_missing_scope`, `test_different_account`, `test_unknown_tool` | `p04-b2-02-opa-test-4-of-4.png` |
+| `python -m pytest -q` (Python 3.12.8, fresh `.venv`) | **22 passed**, 1 warning (Starlette test-client deprecation in a dependency, not lab code) | [`p04-b2-01-pytest-22-passed.png`](p04-b2-01-pytest-22-passed.png) |
+| `opa test policies -v` (OPA 1.23.3) | **PASS 4/4**: `test_valid`, `test_missing_scope`, `test_different_account`, `test_unknown_tool` | [`p04-b2-02-opa-test-4-of-4.png`](p04-b2-02-opa-test-4-of-4.png) |
 
 ## Acceptance criteria
 
@@ -22,10 +22,10 @@
 | 4 | OPA undefined, down or malformed fails closed | **Met** | `test_opa_undefined_fails_closed`, `test_opa_outage_fails_closed`, `test_opa_list_response_fails_closed`. Proxy returns 503 `authorization_unavailable` (`b2/proxy.py:102`); Rego `default decision` is `DEFAULT_DENY`. |
 | 5 | No raw client JWT forwarded upstream; `BANK_READ_TOKEN` stays independent | **Met** | `tests/test_b2.py:36` asserts the request forwarded to the A4 MCP server has no `authorization` header. Forwarded headers are limited to content-type, accept, MCP protocol version (`b2/proxy.py:120-122`). |
 | 6 | Audit log has correlation ID, method, outcome and duration, never token or balance | **Met by code review; no automated test** | `b2/proxy.py:144-147` logs `correlation_id`, `subject_present` (boolean), `method`, `outcome`, `reason_code`, `duration_ms` only. No pytest asserts the log content, so this is reviewed, not tested. |
-| 7 | `opa test` passes; a real MCP SDK client invokes a tool through the proxy | **Partly met** | OPA 4/4 passed. Live MCP SDK call through the proxy **not done**: it needs a real IdP issuing RS256 access tokens, which is the open instructor decision recorded in `p04-b1-REVIEW-NOTE.md`. |
+| 7 | `opa test` passes; a real MCP SDK client invokes a tool through the proxy | **Partly met** | OPA 4/4 passed. Live MCP SDK call through the proxy **not done**: it needs a real IdP issuing RS256 access tokens, which is the open instructor decision recorded in [`p04-b1-REVIEW-NOTE.md`](../../project04_gate_b1/evidence/p04-b1-REVIEW-NOTE.md). |
 | 8 | Network controls prevent bypassing the proxy | **Deferred to B3** | README assigns ECS/security-group enforcement to B3. Locally the A4 server binds loopback only (`B2_LOOPBACK_ONLY=yes`, `127.0.0.1:8001`). |
 
-## Policy summary (`policies/banking.rego`)
+## Policy summary ([`policies/banking.rego`](../code/policies/banking.rego))
 
 Allow only when **all** hold: valid principal (subject, issuer, client_id present), `banking:read` scope, role `ledger_observer` or `fraud_investigator`, requested account in the token's `account_ids`, tool in `{get_account_summary, get_transaction_history}`, purpose in `{investigation, audit, operations}`. Anything else: `DEFAULT_DENY`. Roles and accounts come only from the verified token, never from tool arguments.
 

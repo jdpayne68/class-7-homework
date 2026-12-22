@@ -6,14 +6,14 @@ Student: Jacques Payne  Date: 2026-12-21  Account: 111122223333 (IAM user JPAdmi
 
 | Item | Result | Evidence |
 |---|---|---|
-| IAM account and resource scope confirmed | PASS. `CONFIRM_ACCOUNT_ID=111122223333` guard in the lab scripts; deployed into the Lab03 VPC `vpc-0e9ffb1e558b12777`, private subnets `subnet-01a1d56de1aac1513` / `subnet-0ffc3e946a338876c`, Lab03 ECS cluster | p04-c4-01-build-push-deploy-1..4.png |
-| C4 stack deployed; checkpoint RDS private and encrypted | PASS. Stack `seir-m3-project04-c4` created (9m21s). DB `seir-m3-project04-c4-workflowdb-ggbztptkh619`: postgres 18.3, db.t3.micro, `PubliclyAccessible=false`, `StorageEncrypted=true`, single-AZ, 20 GB gp3, status `available` | p04-c4-01-build-push-deploy-4.png, AWS read below |
-| Provision exits 0; migrate prints CHECKPOINT_SCHEMA_READY | PASS. Task `74d2df1a…` exit 0 `WORKFLOW_ROLE_READY`; task `b2a35357…` exit 0 `{"status": "CHECKPOINT_SCHEMA_READY"}` | p04-c4-02-ecs-8-tasks-lifecycle.png |
+| IAM account and resource scope confirmed | PASS. `CONFIRM_ACCOUNT_ID=111122223333` guard in the lab scripts; deployed into the Lab03 VPC `vpc-0e9ffb1e558b12777`, private subnets `subnet-01a1d56de1aac1513` / `subnet-0ffc3e946a338876c`, Lab03 ECS cluster | [p04-c4-01-build-push-deploy-1..4.png](p04-c4-01-build-push-deploy-1.png) ([2](p04-c4-01-build-push-deploy-2.png), [3](p04-c4-01-build-push-deploy-3.png), [4](p04-c4-01-build-push-deploy-4.png)) |
+| C4 stack deployed; checkpoint RDS private and encrypted | PASS. Stack `seir-m3-project04-c4` created (9m21s). DB `seir-m3-project04-c4-workflowdb-ggbztptkh619`: postgres 18.3, db.t3.micro, `PubliclyAccessible=false`, `StorageEncrypted=true`, single-AZ, 20 GB gp3, status `available` | [p04-c4-01-build-push-deploy-4.png](p04-c4-01-build-push-deploy-4.png), AWS read below |
+| Provision exits 0; migrate prints CHECKPOINT_SCHEMA_READY | PASS. Task `74d2df1a…` exit 0 `WORKFLOW_ROLE_READY`; task `b2a35357…` exit 0 `{"status": "CHECKPOINT_SCHEMA_READY"}` | [p04-c4-02-ecs-8-tasks-lifecycle.png](p04-c4-02-ecs-8-tasks-lifecycle.png) |
 | Start stops 0 with AWAITING_REVIEW; inspect (different ARN) reads same thread | PASS. Start `25be29e5…`: AWAITING_REVIEW, pending `['human_review']`, 4 findings, HIGH. Inspect `dfe0c61e…`: identical state | same |
 | Resume stops 0 with REJECTED and `actions_executed=[]` | PASS. Task `ef80e911…`: REJECTED, `decision_approved=False`, reviewer `instructor`, `actions_executed=[]` | same |
 | Terminal resume and duplicate start rejected | PASS. Duplicate start `5181f904…` exit 1 `incident already exists; no replay of analysis`. Terminal resume `dcd42276…` exit 1 `terminal case cannot resume`. Final inspect `0600617f…` still REJECTED | same |
 | Task SG cannot reach banking RDS; runtime task has no master secret | PASS (see network section) | AWS read below |
-| Live CrewAI/MCP/OPA integration | NOT CLAIMED. The README says this is out of scope for C4. CrewAI was demonstrated separately in C2 (Bedrock Haiku 4.5 and Sonnet 4.6); C4 ran `--mode deterministic` | p04-c2-SUBMISSION.md |
+| Live CrewAI/MCP/OPA integration | NOT CLAIMED. The README says this is out of scope for C4. CrewAI was demonstrated separately in C2 (Bedrock Haiku 4.5 and Sonnet 4.6); C4 ran `--mode deterministic` | [p04-c2-SUBMISSION.md](../../project04_gate_c2/evidence/p04-c2-SUBMISSION.md) |
 
 **Incident UUID:** `eb5e6a8c-e025-4515-90be-24130246a9e7` (synthetic fixture). It was started exactly once; no checkpoints were deleted.
 
