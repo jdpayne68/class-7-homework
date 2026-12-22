@@ -9,6 +9,6 @@ Instructor lab: [project04/project04_gate_a3](https://github.com/BalericaAI/SEIR
 ## In this folder
 
 - `code/` (18 files)
-- `evidence/` (1 files)
+- `evidence/` (2 files)
 
 Screenshots in `evidence/` have the email address blurred.
